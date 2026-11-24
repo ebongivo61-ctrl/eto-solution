@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { FiUser, FiLock, FiLogIn, FiLoader, FiAlertCircle } from "react-icons/fi";
-import { GiChemicalDrop } from "react-icons/gi";
+import { LogoMark } from "@/components/Logo";
 
 export default function AdminLoginPage() {
   const [username, setUsername] = useState("");
@@ -37,27 +37,28 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 relative overflow-hidden">
+      <div className="absolute inset-0 dot-grid fade-edges pointer-events-none" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-sm"
+        className="relative w-full max-w-sm"
       >
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-[#ec5a0e]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <GiChemicalDrop className="w-7 h-7 text-[#ec5a0e]" />
+          <div className="w-14 h-14 rounded-2xl bg-flame-soft border border-flame/20 flex items-center justify-center mx-auto mb-4">
+            <LogoMark className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-extrabold text-gray-900">Admin Login</h1>
-          <p className="text-sm text-gray-600 mt-1">EtomidatePods Dashboard</p>
+          <h1 className="heading text-3xl">Admin Login</h1>
+          <p className="text-sm text-mute mt-1">EtomidateSolution Dashboard</p>
         </div>
 
-        <form onSubmit={handleLogin} className="bg-gray-100 rounded-2xl border border-gray-200 p-6 space-y-4">
+        <form onSubmit={handleLogin} className="card p-6 space-y-4">
           {error && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 bg-red-400/10 border border-red-400/30 text-red-400 text-sm px-4 py-2.5 rounded-lg"
+              className="flex items-center gap-2 bg-red-500/10 border border-red-500/30 text-red-600 text-sm px-4 py-2.5 rounded-xl"
             >
               <FiAlertCircle className="w-4 h-4 shrink-0" />
               {error}
@@ -65,30 +66,30 @@ export default function AdminLoginPage() {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1">Username</label>
+            <label className="label">Username</label>
             <div className="relative">
-              <FiUser className="absolute left-3.5 top-3 w-4 h-4 text-gray-400" />
+              <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-mute" />
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
-                className="w-full bg-white border border-gray-200 text-gray-900 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#ec5a0e] focus:border-transparent placeholder:text-gray-600"
+                className="field"
                 placeholder="admin"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1">Password</label>
+            <label className="label">Password</label>
             <div className="relative">
-              <FiLock className="absolute left-3.5 top-3 w-4 h-4 text-gray-400" />
+              <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-mute" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full bg-white border border-gray-200 text-gray-900 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#ec5a0e] focus:border-transparent placeholder:text-gray-600"
+                className="field"
                 placeholder="••••••••"
               />
             </div>
@@ -97,7 +98,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-[#ec5a0e] hover:bg-[#b94408] disabled:bg-[#b94408]/50 text-black font-semibold py-3 rounded-lg transition-all hover:shadow-lg hover:shadow-[#ec5a0e]/25"
+            className="btn btn-primary w-full disabled:opacity-50"
           >
             {loading ? (
               <FiLoader className="w-5 h-5 animate-spin" />
@@ -111,5 +112,3 @@ export default function AdminLoginPage() {
     </div>
   );
 }
-
-

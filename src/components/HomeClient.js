@@ -1,27 +1,22 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiArrowUpRight, FiStar, FiCheck } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiCheck, FiSearch, FiStar } from "react-icons/fi";
 import { HiOutlineBeaker, HiOutlineTruck, HiOutlineGlobe, HiOutlineShieldCheck } from "react-icons/hi";
 import { BsHeadset, BsBoxSeam } from "react-icons/bs";
-import { FaFlask, FaVial, FaTint, FaAppleAlt, FaWhatsapp, FaTelegramPlane, FaBitcoin } from "react-icons/fa";
+import { FaWhatsapp, FaTelegramPlane, FaBitcoin } from "react-icons/fa";
 import gsap from "gsap";
-import ProtectedImage from "@/components/ProtectedImage";
 import { LogoMark } from "@/components/Logo";
+import { ProductTile } from "@/components/ProductCard";
+import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
+import { SITE, TELEGRAM_URL, WHATSAPP_URL } from "@/lib/site";
 
 const rise = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] } }),
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] } }),
 };
-
-const categoryMeta = {
-  powder: { label: "Powder / Crystal", short: "Powder", icon: FaFlask, blurb: "Micronised, HPLC-verified etomidate crystal for lab work." },
-  vape: { label: "K-Pods / Vape", short: "K-Pods", icon: FaVial, blurb: "Pre-filled pods with precise, degradation-free dosing." },
-  liquid: { label: "Liquid", short: "Liquid", icon: FaTint, blurb: "Stable solutions in sealed amber vials, ready to use." },
-  "vape flavours": { label: "Vape Flavours", short: "Flavours", icon: FaAppleAlt, blurb: "Flavoured pod range for compliance and preference studies." },
-};
-const categoryOrder = ["vape", "powder", "liquid", "vape flavours"];
 
 const ticker = ["≥99.8% purity", "COA with every batch", "Ships within 72h", "50+ countries", "Plain packaging", "Bitcoin accepted", "Human support 24/7"];
 
@@ -30,12 +25,12 @@ export default function HomeClient({ products = [], siteSettings = {} }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "EtomidatePods",
-    url: "https://etomidatepods.com",
+    name: SITE.name,
+    url: SITE.url,
     description: "Premium pharmaceutical-grade etomidate products — powder, K-Pods vape & liquid solutions.",
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://etomidatepods.com/shop?q={search_term_string}",
+      target: `${SITE.url}/shop?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -46,8 +41,8 @@ export default function HomeClient({ products = [], siteSettings = {} }) {
 
       <Hero announcement={settings.announcement} subtitle={settings.heroSubtitle} productCount={products.length} />
       <Ticker />
-      <CategoryBento products={products} />
-      <ProductRail products={products} />
+      <CategoryCards products={products} />
+      <ProductShelf products={products} />
       <Process />
       <Testimonials />
       <PromiseSection />
@@ -57,88 +52,90 @@ export default function HomeClient({ products = [], siteSettings = {} }) {
 
 /* ─── Hero ─── */
 function Hero({ announcement, subtitle, productCount }) {
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+
+  const search = (e) => {
+    e.preventDefault();
+    const q = query.trim();
+    router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+  };
+
+  const stats = [
+    ["≥99.8%", "minimum purity"],
+    ["72h", "dispatch window"],
+    [productCount > 0 ? `${productCount}` : "4", productCount > 0 ? "products in stock" : "product formats"],
+    ["50+", "countries served"],
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-navy">
-      <div className="absolute inset-0 bg-grid bg-grid-fade pointer-events-none" />
-      <div className="absolute -left-40 top-1/3 w-[560px] h-[560px] rounded-full bg-ember/15 blur-[160px] ember-glow pointer-events-none" />
+    <section className="relative overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-[38rem] dot-grid fade-edges pointer-events-none" />
+      <div className="absolute left-1/2 top-24 -translate-x-1/2 w-[46rem] h-[22rem] rounded-full bg-flame-2/20 blur-[120px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28 grid lg:grid-cols-12 gap-12 items-center">
-        {/* Copy */}
-        <div className="lg:col-span-7">
-          {announcement && (
-            <motion.div variants={rise} initial="hidden" animate="visible" className="inline-flex items-center gap-3 border border-ember/40 bg-ember/10 text-ember px-4 py-2 text-xs font-semibold tracking-widest uppercase mb-6 cut-tl">
-              <span className="w-1.5 h-1.5 bg-ember animate-pulse" /> {announcement}
-            </motion.div>
-          )}
-          <motion.span variants={rise} initial="hidden" animate="visible" className="eyebrow">Pharma-grade etomidate</motion.span>
-          <motion.h1 variants={rise} initial="hidden" animate="visible" custom={1} className="display text-[3.4rem] sm:text-7xl lg:text-[6.5rem] mt-5">
-            Built for <span className="text-ember">precision.</span>
-            <br />
-            <span className="outline-text">Verified</span> every batch.
+      <div className="shell relative pt-14 lg:pt-20 pb-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.span variants={rise} initial="hidden" animate="visible" className="kicker">
+            {announcement || "Pharma-grade etomidate"}
+          </motion.span>
+          <motion.h1 variants={rise} initial="hidden" animate="visible" custom={1} className="heading text-[2.7rem] sm:text-6xl lg:text-7xl mt-6">
+            Verified etomidate, <span className="text-gradient">without the guesswork.</span>
           </motion.h1>
-          <motion.p variants={rise} initial="hidden" animate="visible" custom={2} className="mt-7 text-lg text-mute max-w-xl leading-relaxed">
-            {subtitle || "Powder, K-Pods and liquid — HPLC-tested, COA-documented and dispatched within 24 hours in plain, tracked packaging to 50+ countries."}
+          <motion.p variants={rise} initial="hidden" animate="visible" custom={2} className="mt-6 text-lg text-mute max-w-2xl mx-auto leading-relaxed">
+            {subtitle || "Powder, K-Pods and liquid — HPLC-tested, COA-documented and dispatched within 72 hours in plain, tracked packaging to 50+ countries."}
           </motion.p>
-          <motion.div variants={rise} initial="hidden" animate="visible" custom={3} className="mt-9 flex flex-wrap gap-3">
-            <Link href="/shop" className="btn-ember">Browse products <FiArrowRight className="w-4 h-4" /></Link>
-            <Link href="/about" className="btn-ghost">How we test</Link>
-          </motion.div>
 
-          <motion.dl variants={rise} initial="hidden" animate="visible" custom={4} className="mt-12 grid grid-cols-3 max-w-lg divide-x divide-line border-y border-line">
-            {[
-              ["99.8%", "min. purity"],
-              ["72h", "dispatch"],
-              [productCount > 0 ? `${productCount}` : "3", "product lines"],
-            ].map(([v, l]) => (
-              <div key={l} className="py-5 px-4 first:pl-0">
-                <dt className="display text-3xl md:text-4xl text-bone">{v}</dt>
-                <dd className="text-xs uppercase tracking-[0.2em] text-mute mt-1 font-display">{l}</dd>
-              </div>
-            ))}
-          </motion.dl>
+          <motion.form variants={rise} initial="hidden" animate="visible" custom={3} onSubmit={search} className="mt-9 mx-auto max-w-xl flex items-center gap-2 rounded-full bg-white border border-line shadow-soft p-1.5 pl-5 focus-within:border-flame transition-colors">
+            <FiSearch className="w-4 h-4 text-mute shrink-0" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search powder, K-Pods, liquid…"
+              aria-label="Search products"
+              className="flex-1 min-w-0 bg-transparent text-sm text-ink placeholder:text-mute/70 focus:outline-none"
+            />
+            <button type="submit" className="btn btn-primary btn-sm">Search</button>
+          </motion.form>
+
+          <motion.div variants={rise} initial="hidden" animate="visible" custom={4} className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/shop" className="btn btn-dark">Browse products <FiArrowRight className="w-4 h-4" /></Link>
+            <Link href="/about" className="btn btn-outline">How we test</Link>
+          </motion.div>
         </div>
 
-        {/* Plate */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, rotate: -1 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="lg:col-span-5 relative"
-        >
-          <div className="relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] panel bg-grid cut-tl cut-br overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(236,90,14,0.35),transparent_60%)]" />
-            <div className="absolute inset-0 flex items-center justify-center p-10">
-              <LogoMark className="w-full max-w-[320px] h-auto drift drop-shadow-[0_30px_40px_rgba(236,90,14,0.45)]" />
+        {/* Bento */}
+        <div className="mt-14 grid gap-4 lg:grid-cols-4">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+            className="relative lg:col-span-2 lg:row-span-2 min-h-[20rem] rounded-[2rem] bg-brand text-white overflow-hidden p-8 sm:p-10 flex flex-col justify-between"
+          >
+            <div className="absolute inset-0 dot-grid-light opacity-60" />
+            <LogoMark className="absolute -right-6 -bottom-10 h-[19rem] w-auto opacity-25 float" mono="#ffffff" />
+            <div className="relative">
+              <p className="text-sm font-semibold text-white/80">Every parcel includes</p>
+              <p className="heading text-4xl sm:text-5xl mt-3 max-w-sm">A certificate of analysis for your batch.</p>
             </div>
+            <ul className="relative mt-8 flex flex-wrap gap-2">
+              {["HPLC purity", "GC-MS screening", "NMR confirmation"].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur px-3.5 py-1.5 text-sm font-semibold">
+                  <FiCheck className="w-3.5 h-3.5" /> {t}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
 
-            <Chip className="top-6 left-6" label="COA" value="Every batch" delay={0.6} />
-            <Chip className="top-1/2 -translate-y-1/2 right-6" label="Purity" value="≥ 99.8%" delay={0.75} />
-            <Chip className="bottom-6 left-10" label="Dispatch" value="< 24 hours" delay={0.9} />
-
-            <div className="absolute bottom-0 left-0 right-0 h-10 bg-ember flex items-center overflow-hidden">
-              <span className="font-display uppercase tracking-[0.35em] text-xs text-white/90 pl-6 whitespace-nowrap">etomidatepods &middot; research supply &middot; est. 2019</span>
-            </div>
-          </div>
-          <div className="absolute -z-10 -bottom-6 -right-6 w-full h-full border border-ember/40 cut-tl cut-br" />
-        </motion.div>
+          {stats.map(([value, label], i) => (
+            <motion.div key={label} variants={rise} initial="hidden" animate="visible" custom={5 + i} className="card p-7 flex flex-col justify-between min-h-[9.5rem]">
+              <p className="heading text-4xl sm:text-5xl text-gradient w-fit">{value}</p>
+              <p className="text-sm font-medium text-mute mt-4">{label}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
-  );
-}
-
-function Chip({ className, label, value, delay }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.5 }}
-      className={`absolute ${className} bg-ink/85 backdrop-blur border border-line px-4 py-2.5 skew-x`}
-    >
-      <div className="unskew-x">
-        <p className="text-[10px] uppercase tracking-[0.25em] text-ember font-display">{label}</p>
-        <p className="font-display font-bold text-bone text-base leading-tight">{value}</p>
-      </div>
-    </motion.div>
   );
 }
 
@@ -146,11 +143,11 @@ function Chip({ className, label, value, delay }) {
 function Ticker() {
   const items = [...ticker, ...ticker];
   return (
-    <div className="bg-ember text-white border-y border-ember-3 overflow-hidden -skew-y-1 origin-left">
-      <div className="marquee-track py-3 skew-y-1">
+    <div className="border-y border-line bg-white overflow-hidden">
+      <div className="marquee-track py-4">
         {items.map((t, i) => (
-          <span key={i} className="flex items-center gap-6 pr-6 font-display font-bold uppercase tracking-[0.2em] text-sm whitespace-nowrap">
-            {t} <LogoMark className="h-3.5 w-auto" color="#1b1736" />
+          <span key={i} className="flex items-center gap-8 pr-8 text-sm font-semibold text-ink whitespace-nowrap">
+            {t} <LogoMark className="h-4 w-auto" />
           </span>
         ))}
       </div>
@@ -158,38 +155,45 @@ function Ticker() {
   );
 }
 
-/* ─── Category bento ─── */
-function CategoryBento({ products }) {
-  const cats = categoryOrder.map((c) => ({ key: c, ...categoryMeta[c], count: products.filter((p) => p.category === c).length }));
+function SectionHead({ kicker, title, text, action, center = false }) {
   return (
-    <section className="relative py-24 bg-navy">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="eyebrow">Catalogue</span>
-            <h2 className="display text-5xl md:text-6xl mt-4">Four ways to <span className="text-ember">source</span> it.</h2>
-          </div>
-          <Link href="/shop" className="group inline-flex items-center gap-2 font-display uppercase tracking-[0.2em] text-sm text-mute hover:text-bone">
-            View all products <FiArrowUpRight className="w-4 h-4 text-ember group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
-        </div>
+    <div className={`mb-12 flex flex-col gap-6 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
+      <div className="max-w-2xl">
+        <span className="kicker">{kicker}</span>
+        <h2 className="heading text-4xl md:text-5xl mt-5">{title}</h2>
+        {text && <p className="mt-4 text-mute leading-relaxed">{text}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+/* ─── Categories ─── */
+function CategoryCards({ products }) {
+  const cats = CATEGORY_ORDER.map((c) => ({ key: c, ...CATEGORIES[c], count: products.filter((p) => p.category === c).length }));
+  return (
+    <section className="py-20 lg:py-24">
+      <div className="shell">
+        <SectionHead
+          kicker="Catalogue"
+          title={<>Four formats, <span className="text-gradient">one standard.</span></>}
+          action={<Link href="/shop" className="btn btn-outline btn-sm self-start md:self-auto">View all products <FiArrowUpRight className="w-4 h-4" /></Link>}
+        />
+        <div className="grid sm:grid-cols-2 gap-4">
           {cats.map((c, i) => {
             const Icon = c.icon;
             return (
               <motion.div key={c.key} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} custom={i}>
-                <Link href={`/shop?category=${encodeURIComponent(c.key)}`} className={`group block panel panel-hover cut-br p-7 h-full relative overflow-hidden ${i === 0 ? "lg:row-span-1" : ""}`}>
-                  <span className="absolute -right-3 -top-6 display text-[7rem] text-white/[0.035] leading-none select-none">0{i + 1}</span>
-                  <div className="w-12 h-12 flex items-center justify-center bg-ember/15 border border-ember/30 text-ember mb-10 skew-x">
-                    <Icon className="w-5 h-5 unskew-x" />
-                  </div>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-mute font-display">0{i + 1} &mdash; {c.count} {c.count === 1 ? "item" : "items"}</p>
-                  <h3 className="display text-3xl mt-2 text-bone group-hover:text-ember transition-colors">{c.label}</h3>
-                  <p className="text-sm text-mute mt-3 leading-relaxed">{c.blurb}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-xs font-display uppercase tracking-[0.2em] text-ember">
-                    Explore <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <Link href={`/shop?category=${encodeURIComponent(c.key)}`} className="group card card-hover flex items-center gap-5 sm:gap-6 p-6 sm:p-7 h-full">
+                  <span className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center rounded-3xl bg-flame-soft text-flame transition-colors group-hover:bg-brand group-hover:text-white">
+                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
                   </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-xs font-semibold text-mute">{c.count} {c.count === 1 ? "product" : "products"}</span>
+                    <span className="block font-display font-bold text-2xl text-ink mt-0.5">{c.label}</span>
+                    <span className="block text-sm text-mute mt-1.5 leading-relaxed">{c.blurb}</span>
+                  </span>
+                  <FiArrowUpRight className="w-5 h-5 shrink-0 text-mute transition-all group-hover:text-flame group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </motion.div>
             );
@@ -200,10 +204,10 @@ function CategoryBento({ products }) {
   );
 }
 
-/* ─── Product rail: sticky vertical tabs + grid ─── */
-function ProductRail({ products }) {
-  const categories = categoryOrder.filter((c) => products.some((p) => p.category === c));
-  const [active, setActive] = useState(categories[0] || "powder");
+/* ─── Product shelf: pill tabs + grid ─── */
+function ProductShelf({ products }) {
+  const categories = CATEGORY_ORDER.filter((c) => products.some((p) => p.category === c));
+  const [active, setActive] = useState(categories[0] || "vape");
   const gridRef = useRef(null);
   const list = products.filter((p) => p.category === active);
 
@@ -211,15 +215,15 @@ function ProductRail({ products }) {
     if (!gridRef.current) return;
     const cards = gridRef.current.querySelectorAll(".product-card");
     gsap.killTweensOf(cards);
-    gsap.fromTo(cards, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power3.out", clearProps: "transform" });
+    gsap.fromTo(cards, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power3.out", clearProps: "transform" });
   }, [active, list.length]);
 
   if (products.length === 0) {
     return (
-      <section className="py-24 bg-ink border-y border-line">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <span className="eyebrow justify-center">Products</span>
-          <h2 className="display text-5xl mt-4">Catalogue loading soon</h2>
+      <section className="py-20 bg-sand">
+        <div className="shell text-center">
+          <span className="kicker">Products</span>
+          <h2 className="heading text-4xl md:text-5xl mt-5">Catalogue loading soon</h2>
           <p className="text-mute mt-4">Reach out on WhatsApp or Telegram for current availability.</p>
         </div>
       </section>
@@ -227,84 +231,41 @@ function ProductRail({ products }) {
   }
 
   return (
-    <section className="relative py-24 bg-ink border-y border-line overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-60 pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
-        {/* Rail */}
-        <aside className="lg:col-span-3">
-          <div className="lg:sticky lg:top-28">
-            <span className="eyebrow">Shop</span>
-            <h2 className="display text-5xl mt-4 mb-8">Pick a <span className="text-ember">format.</span></h2>
-            <ul className="flex lg:flex-col gap-2 overflow-x-auto scroll-hide -mx-4 px-4 lg:mx-0 lg:px-0">
-              {categories.map((c, i) => {
-                const Icon = categoryMeta[c].icon;
-                const on = active === c;
-                return (
-                  <li key={c} className="shrink-0">
-                    <button
-                      onClick={() => setActive(c)}
-                      className={`w-full flex items-center gap-3 px-4 py-3.5 border text-left font-display uppercase tracking-[0.12em] text-sm transition-all cut-br ${
-                        on ? "bg-ember border-ember text-white" : "border-line text-mute hover:text-bone hover:border-mute"
-                      }`}
-                    >
-                      <span className={`text-[10px] ${on ? "text-white/70" : "text-ember"}`}>0{i + 1}</span>
-                      <Icon className="w-4 h-4" />
-                      {categoryMeta[c].short}
-                      <span className="ml-auto text-xs opacity-70">{products.filter((p) => p.category === c).length}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="hidden lg:block mt-8 text-sm text-mute leading-relaxed">{categoryMeta[active]?.blurb}</p>
-          </div>
-        </aside>
+    <section className="py-20 lg:py-24 bg-sand">
+      <div className="shell">
+        <SectionHead center kicker="Shop" title={<>Pick a <span className="text-gradient">format.</span></>} text={CATEGORIES[active]?.blurb} />
 
-        {/* Grid */}
-        <div ref={gridRef} className="lg:col-span-9">
-          <div className={`grid gap-5 ${list.length === 1 ? "sm:grid-cols-1 max-w-md" : "sm:grid-cols-2 xl:grid-cols-3"}`}>
-            {list.map((p) => <ProductTile key={p._id || p.slug} product={p} />)}
-          </div>
+        <ul className="flex justify-start sm:justify-center gap-2 overflow-x-auto scroll-hide -mx-5 px-5 sm:mx-0 sm:px-0 mb-10">
+          {categories.map((c) => {
+            const Icon = CATEGORIES[c].icon;
+            const on = active === c;
+            return (
+              <li key={c} className="shrink-0">
+                <button
+                  onClick={() => setActive(c)}
+                  aria-pressed={on}
+                  className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold border transition-all ${
+                    on ? "bg-ink border-ink text-white" : "bg-white border-line text-mute hover:text-ink hover:border-ink/30"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {CATEGORIES[c].short}
+                  <span className={`text-xs font-semibold ${on ? "text-white/60" : "text-mute/70"}`}>{products.filter((p) => p.category === c).length}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div ref={gridRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {list.map((p) => <ProductTile key={p._id || p.slug} product={p} />)}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link href={`/shop?category=${encodeURIComponent(active)}`} className="btn btn-dark">See everything in {CATEGORIES[active]?.short} <FiArrowRight className="w-4 h-4" /></Link>
         </div>
       </div>
     </section>
-  );
-}
-
-export function ProductTile({ product }) {
-  const Icon = categoryMeta[product.category]?.icon || FaFlask;
-  const from = product.sizes?.length ? Math.min(...product.sizes.map((s) => s.price || 0)) : product.price || 0;
-  const to = product.sizes?.length > 1 ? Math.max(...product.sizes.map((s) => s.price || 0)) : null;
-  return (
-    <Link href={`/shop/${product.slug}`} className="product-card group block panel panel-hover cut-br overflow-hidden">
-      <div className="relative aspect-[4/3] bg-ink image-container no-context-menu overflow-hidden">
-        {product.image ? (
-          <ProtectedImage src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-grid">
-            <Icon className="w-16 h-16 text-ember/60" />
-          </div>
-        )}
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy to-transparent" />
-        <span className={`absolute top-3 left-3 px-2.5 py-1 text-[10px] font-display uppercase tracking-[0.2em] skew-x ${product.inStock ? "bg-ember text-white" : "bg-ink text-mute border border-line"}`}>
-          <span className="unskew-x inline-block">{product.inStock ? "In stock" : "Sold out"}</span>
-        </span>
-      </div>
-      <div className="p-5">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-ember font-display">{product.category}</p>
-        <h3 className="display text-2xl mt-1 text-bone group-hover:text-ember transition-colors line-clamp-1">{product.name}</h3>
-        <p className="text-sm text-mute mt-2 line-clamp-2 leading-relaxed">{product.shortDescription || product.description}</p>
-        <div className="mt-5 flex items-end justify-between border-t border-line pt-4">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-mute font-display">{to ? "From" : "Price"}</p>
-            <p className="display text-2xl text-bone">€{from.toFixed(2)}{to && to !== from && <span className="text-mute text-base not-italic font-sans font-medium"> – €{to.toFixed(2)}</span>}</p>
-          </div>
-          <span className="w-10 h-10 flex items-center justify-center bg-ember text-white skew-x group-hover:bg-ember-2 transition-colors">
-            <FiArrowUpRight className="w-4 h-4 unskew-x" />
-          </span>
-        </div>
-      </div>
-    </Link>
   );
 }
 
@@ -317,24 +278,21 @@ function Process() {
     { icon: HiOutlineTruck, title: "Tracked delivery", text: "Plain packaging dispatched within 72h, tracking number shared." },
   ];
   return (
-    <section className="py-24 bg-navy">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-14">
-          <span className="eyebrow">Process</span>
-          <h2 className="display text-5xl md:text-6xl mt-4">From message to <span className="text-ember">mailbox.</span></h2>
-        </div>
-        <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
+    <section className="py-20 lg:py-24">
+      <div className="shell">
+        <SectionHead center kicker="How it works" title={<>From message to <span className="text-gradient">mailbox.</span></>} />
+        <ol className="relative grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <span className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] border-t-2 border-dashed border-line" aria-hidden="true" />
           {steps.map((s, i) => {
             const Icon = s.icon;
             return (
-              <motion.li key={s.title} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} className="relative bg-navy p-8 group">
-                <div className="flex items-center justify-between mb-10">
-                  <span className="display text-5xl text-ember">0{i + 1}</span>
-                  <Icon className="w-6 h-6 text-mute group-hover:text-ember transition-colors" />
-                </div>
-                <h3 className="font-display font-bold uppercase tracking-wide text-xl text-bone">{s.title}</h3>
-                <p className="text-sm text-mute mt-3 leading-relaxed">{s.text}</p>
-                {i < steps.length - 1 && <FiArrowRight className="hidden lg:block absolute top-1/2 -right-3 w-5 h-5 text-ember bg-navy z-10" />}
+              <motion.li key={s.title} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} className="relative text-center">
+                <span className="relative mx-auto w-16 h-16 flex items-center justify-center rounded-full bg-white border border-line shadow-soft text-flame">
+                  <Icon className="w-6 h-6" />
+                  <span className="absolute -top-1.5 -right-1.5 w-6 h-6 flex items-center justify-center rounded-full bg-brand text-white text-xs font-bold">{i + 1}</span>
+                </span>
+                <h3 className="font-display font-bold text-xl text-ink mt-6">{s.title}</h3>
+                <p className="text-sm text-mute mt-2 leading-relaxed max-w-[16rem] mx-auto">{s.text}</p>
               </motion.li>
             );
           })}
@@ -344,47 +302,47 @@ function Process() {
   );
 }
 
-/* ─── Testimonials: horizontal snap ─── */
+/* ─── Testimonials ─── */
 function Testimonials() {
   const reviews = [
     { name: "Dr. Elena Kowalski", role: "Pharmacology dept.", text: "Five years of consistent quality. Their powder has become the gold standard for our department. Documentation is always thorough." },
     { name: "Prof. James Morrison", role: "Clinical research", text: "The K-Pod range is a breakthrough for compliance studies. Precise dosing, no degradation, and shipping is genuinely discreet." },
     { name: "Dr. Amara Okafor", role: "University lab, Lagos", text: "International shipping used to be a nightmare. Customs paperwork is handled perfectly. Products arrive intact, every single time." },
-    { name: "Dr. Lars Jensen", role: "Private research facility", text: "Their liquid solutions saved our timeline. Other suppliers had months of backlog. EtomidatePods delivered in 72 hours." },
+    { name: "Dr. Lars Jensen", role: "Private research facility", text: `Their liquid solutions saved our timeline. Other suppliers had months of backlog. ${SITE.name} delivered in 72 hours.` },
     { name: "Prof. Maria Santos", role: "Ethics board liaison", text: "The HPLC certificates are accepted by our board without question. That level of transparency is rare in this industry." },
   ];
   return (
-    <section className="py-24 bg-ink border-y border-line overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <span className="eyebrow">Field notes</span>
-          <h2 className="display text-5xl md:text-6xl mt-4">What labs <span className="text-ember">say.</span></h2>
+    <section className="py-20 lg:py-24 bg-sand">
+      <div className="shell">
+        <SectionHead
+          kicker="Field notes"
+          title={<>What labs <span className="text-gradient">say.</span></>}
+          action={
+            <div className="flex items-center gap-1 text-flame-2 self-start md:self-auto">
+              {[1, 2, 3, 4, 5].map((s) => <FiStar key={s} className="w-5 h-5 fill-flame-2" />)}
+              <span className="ml-3 text-sm font-medium text-mute">5.0 average &middot; 128 reviews</span>
+            </div>
+          }
+        />
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-5 [&>*]:mb-5">
+          {reviews.map((r, i) => (
+            <motion.figure key={r.name} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} className="card p-7 break-inside-avoid">
+              <div className="flex gap-0.5 text-flame-2">
+                {[1, 2, 3, 4, 5].map((s) => <FiStar key={s} className="w-4 h-4 fill-flame-2" />)}
+              </div>
+              <blockquote className="mt-4 text-ink/90 leading-relaxed">&ldquo;{r.text}&rdquo;</blockquote>
+              <figcaption className="mt-6 flex items-center gap-3">
+                <span className="w-11 h-11 flex items-center justify-center rounded-full bg-brand text-white font-display font-bold">
+                  {r.name.split(" ").pop().charAt(0)}
+                </span>
+                <span>
+                  <span className="block font-bold text-sm text-ink">{r.name}</span>
+                  <span className="block text-xs text-mute">{r.role}</span>
+                </span>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
-        <div className="flex items-center gap-1 text-ember">
-          {[1, 2, 3, 4, 5].map((s) => <FiStar key={s} className="w-5 h-5 fill-ember" />)}
-          <span className="ml-3 text-sm text-mute">5.0 average &middot; 128 reviews</span>
-        </div>
-      </div>
-      <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-hide px-4 sm:px-6 lg:px-[max(1rem,calc((100vw-80rem)/2+2rem))] pb-4">
-        {reviews.map((r, i) => (
-          <motion.figure
-            key={r.name}
-            variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i}
-            className="snap-start shrink-0 w-[85vw] sm:w-[420px] panel cut-br p-8 flex flex-col"
-          >
-            <span className="display text-6xl text-ember/40 leading-none">&ldquo;</span>
-            <blockquote className="text-bone/90 leading-relaxed -mt-4 flex-1">{r.text}</blockquote>
-            <figcaption className="mt-8 pt-5 border-t border-line flex items-center gap-4">
-              <span className="w-11 h-11 skew-x bg-ember/15 border border-ember/40 flex items-center justify-center font-display font-bold text-ember">
-                <span className="unskew-x">{r.name.split(" ").pop().charAt(0)}</span>
-              </span>
-              <span>
-                <p className="font-display font-bold uppercase tracking-wide text-bone">{r.name}</p>
-                <p className="text-xs text-mute">{r.role}</p>
-              </span>
-            </figcaption>
-          </motion.figure>
-        ))}
       </div>
     </section>
   );
@@ -399,27 +357,26 @@ function PromiseSection() {
     { icon: BsHeadset, title: "People, not bots", text: "Chemists and logistics staff reply on WhatsApp and Telegram." },
   ];
   return (
-    <section className="relative py-24 bg-navy overflow-hidden">
-      <div className="absolute right-0 top-0 h-full w-1/2 bg-grid bg-grid-fade opacity-80 pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-start">
+    <section className="py-20 lg:py-24">
+      <div className="shell grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <motion.div variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-          <span className="eyebrow">Our promise</span>
-          <h2 className="display text-5xl md:text-7xl mt-4">
-            Transparency is the <span className="text-ember">product.</span>
+          <span className="kicker">Our promise</span>
+          <h2 className="heading text-4xl md:text-6xl mt-5">
+            Transparency is the <span className="text-gradient">product.</span>
           </h2>
-          <p className="mt-7 text-lg text-mute leading-relaxed max-w-lg">
+          <p className="mt-6 text-lg text-mute leading-relaxed max-w-lg">
             Since 2019 we have served more than 2,000 research facilities. The compound is only half the job — the paperwork, packaging and people are the rest.
           </p>
           <ul className="mt-8 space-y-3">
             {["Certificate of analysis in every parcel", "Batch numbers traceable on request", "Re-test or replacement if spec is not met"].map((t) => (
-              <li key={t} className="flex items-center gap-3 text-sm text-bone/90">
-                <span className="w-5 h-5 flex items-center justify-center bg-ember text-white skew-x"><FiCheck className="w-3 h-3 unskew-x" /></span> {t}
+              <li key={t} className="flex items-center gap-3 text-sm font-medium text-ink">
+                <span className="w-6 h-6 flex items-center justify-center rounded-full bg-brand text-white shrink-0"><FiCheck className="w-3.5 h-3.5" /></span> {t}
               </li>
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="https://wa.me/13468721280" target="_blank" rel="noopener noreferrer" className="btn-ember"><FaWhatsapp className="w-4 h-4" /> Talk to us</a>
-            <a href="https://t.me/Zhong5cla" target="_blank" rel="noopener noreferrer" className="btn-ghost"><FaTelegramPlane className="w-4 h-4" /> Telegram</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><FaWhatsapp className="w-4 h-4" /> Talk to us</a>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline"><FaTelegramPlane className="w-4 h-4" /> Telegram</a>
           </div>
         </motion.div>
 
@@ -427,9 +384,9 @@ function PromiseSection() {
           {points.map((p, i) => {
             const Icon = p.icon;
             return (
-              <motion.div key={p.title} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} className={`panel panel-hover cut-tl p-7 ${i % 2 === 1 ? "sm:translate-y-8" : ""}`}>
-                <Icon className="w-7 h-7 text-ember" />
-                <h3 className="font-display font-bold uppercase tracking-wide text-xl text-bone mt-6">{p.title}</h3>
+              <motion.div key={p.title} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i} className={`card card-hover p-7 ${i % 2 === 1 ? "sm:translate-y-8" : ""}`}>
+                <span className="w-12 h-12 flex items-center justify-center rounded-2xl bg-flame-soft text-flame"><Icon className="w-6 h-6" /></span>
+                <h3 className="font-display font-bold text-xl text-ink mt-5">{p.title}</h3>
                 <p className="text-sm text-mute mt-2 leading-relaxed">{p.text}</p>
               </motion.div>
             );

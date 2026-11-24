@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Contact EtomidatePods — Order Support & Bulk Inquiries | EtomidatePods.com",
+  title: "Contact EtomidateSolution — Order Support & Bulk Inquiries | EtomidateSolution.com",
   description:
-    "Contact EtomidatePods.com for orders, inquiries, or support. We respond within 24 hours. Reach us via email at orders@etomidatepods.com for any questions about our etomidate products, shipping, or bulk orders.",
+    "Contact EtomidateSolution.com for orders, inquiries, or support. We respond within 24 hours. Reach us via email at orders@etomidatesolution.com for any questions about our etomidate products, shipping, or bulk orders.",
   keywords: [
     "contact etomidate supplier",
     "etomidate order support",
@@ -13,18 +13,18 @@ export const metadata = {
     "etomidate K-Pods order inquiry",
     "etomidate powder order support",
     "etomidate liquid order help",
-    "EtomidatePods contact",
-    "orders@etomidatepods.com",
+    "EtomidateSolution contact",
+    "orders@etomidatesolution.com",
     "etomidate 24 hour support",
   ],
   openGraph: {
-    title: "Contact EtomidatePods — Orders & Support",
+    title: "Contact EtomidateSolution — Orders & Support",
     description:
-      "Have questions? Contact us at orders@etomidatepods.com for product inquiries, order support, or bulk pricing. We reply within 24 hours.",
-    url: "https://etomidatepods.com/contact",
+      "Have questions? Contact us at orders@etomidatesolution.com for product inquiries, order support, or bulk pricing. We reply within 24 hours.",
+    url: "https://www.etomidatesolution.com/contact",
   },
   alternates: {
-    canonical: "https://etomidatepods.com/contact",
+    canonical: "https://www.etomidatesolution.com/contact",
   },
 };
 

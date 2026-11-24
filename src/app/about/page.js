@@ -5,9 +5,9 @@ import AboutClient from "@/components/AboutClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "About EtomidatePods — Trusted Etomidate Supplier Since 2019 | EtomidatePods.com",
+  title: "About EtomidateSolution — Trusted Etomidate Supplier Since 2019 | EtomidateSolution.com",
   description:
-    "EtomidatePods.com has been a trusted name in pharmaceutical-grade etomidate since 2019. Learn about our GMP-certified lab sourcing, rigorous quality testing, and commitment to ≥99.8% purity with every product.",
+    "EtomidateSolution.com has been a trusted name in pharmaceutical-grade etomidate since 2019. Learn about our GMP-certified lab sourcing, rigorous quality testing, and commitment to ≥99.8% purity with every product.",
   keywords: [
     "trusted etomidate supplier",
     "reliable etomidate vendor",
@@ -21,28 +21,31 @@ export const metadata = {
     "etomidate 99.8% purity guarantee",
     "discreet etomidate supplier",
     "etomidate worldwide shipping supplier",
-    "about EtomidatePods",
-    "etomidatepods.com review",
+    "about EtomidateSolution",
+    "etomidatesolution.com review",
   ],
   openGraph: {
-    title: "About EtomidatePods — Quality & Trust Since 2019",
+    title: "About EtomidateSolution — Quality & Trust Since 2019",
     description:
-      "GMP-certified lab sourcing, ≥99.8% purity, COA with every order. Learn why researchers worldwide trust EtomidatePods.com.",
-    url: "https://etomidatepods.com/about",
+      "GMP-certified lab sourcing, ≥99.8% purity, COA with every order. Learn why researchers worldwide trust EtomidateSolution.com.",
+    url: "https://www.etomidatesolution.com/about",
   },
   alternates: {
-    canonical: "https://etomidatepods.com/about",
+    canonical: "https://www.etomidatesolution.com/about",
   },
 };
 
 export default async function AboutPage() {
-  await dbConnect();
-  let siteSettings = await Settings.findOne({ key: "main" }).lean();
-  if (!siteSettings) {
-    siteSettings = { aboutText: "" };
-  }
+  let aboutText = "";
+  try {
+    const conn = await dbConnect();
+    if (conn) {
+      const siteSettings = await Settings.findOne({ key: "main" }).lean();
+      aboutText = siteSettings?.aboutText || "";
+    }
+  } catch {}
 
-  return <AboutClient aboutText={siteSettings.aboutText || ""} />;
+  return <AboutClient aboutText={aboutText} />;
 }
 
 

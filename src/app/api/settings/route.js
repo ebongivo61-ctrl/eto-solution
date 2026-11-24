@@ -9,7 +9,7 @@ export async function GET() {
   await dbConnect();
   let settings = await Settings.findOne({ key: "main" }).lean();
   if (!settings) {
-    settings = { siteName: "EtomidatePods", tagline: "", heroSubtitle: "", contactEmail: "orders@etomidatepods.com", contactPhone: "", shippingNote: "", aboutText: "", announcement: "" };
+    settings = { siteName: "EtomidateSolution", tagline: "", heroSubtitle: "", contactEmail: "orders@etomidatesolution.com", contactPhone: "", shippingNote: "", aboutText: "", announcement: "" };
   }
   return NextResponse.json({ settings });
 }

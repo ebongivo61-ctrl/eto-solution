@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" fill="none">
-  <g fill="#ec5a0e">
-    <polygon points="78,38 163.4,38 170,20 84.5,20"/>
-    <polygon points="60,70 151.8,70 158.4,52 66.5,52"/>
-    <polygon points="22,108 138,108 146,86 30,86"/>
-    <polygon points="124,108 138,108 170,20 156,20"/>
-    <polygon points="92,20 118,20 120.5,13 94.5,13"/>
-    <polygon points="22,108 46,108 44,114 20,114" opacity="0.85"/>
-  </g>
-  <text x="190" y="88" font-family="'Barlow Condensed', 'Arial Narrow', Impact, sans-serif" font-size="68" font-weight="800" font-style="italic" fill="#f4f1ff" letter-spacing="-1">ETOMIDATE<tspan fill="#ec5a0e">PODS</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" fill="none">
+  <defs><linearGradient id="g" x1="182" y1="12" x2="40" y2="170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbb01c"/><stop offset=".35" stop-color="#f6602a"/><stop offset=".7" stop-color="#ef2a30"/><stop offset="1" stop-color="#ee1e33"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6602a"/><stop offset="1" stop-color="#ee1e33"/></linearGradient></defs>
+  <g fill="url(#g)" transform="translate(-12 0)"><path d="M26 12H178a4 4 0 0 1 4 4V49.5L150 68V38h-4L102 63.4 58 38h-4v30L22 49.5V16a4 4 0 0 1 4-4Z"/><path d="M54 68l48 27.7L150 68v37l-48 27.7L54 105Z"/><path d="M22 88l28 16.2v29.3l52 30 52-30v-29.3L182 88v64.3L102 198.5 22 152.3Z"/></g>
+  <text x="200" y="132" font-family="'Bricolage Grotesque', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#1d1522">Etomidate<tspan fill="url(#t)">Solution</tspan></text>
 </svg>

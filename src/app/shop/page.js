@@ -5,9 +5,9 @@ import ShopClient from "@/components/ShopClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Shop Etomidate Products — K-Pods, Powder & Liquid | EtomidatePods.com",
+  title: "Shop Etomidate Products — K-Pods, Powder & Liquid | EtomidateSolution.com",
   description:
-    "Shop premium etomidate products at EtomidatePods.com. Etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity, COA with every order. Discreet worldwide shipping.",
+    "Shop premium etomidate products at EtomidateSolution.com. Etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity, COA with every order. Discreet worldwide shipping.",
   keywords: [
     "buy etomidate powder",
     "etomidate powder for sale",
@@ -68,11 +68,11 @@ export const metadata = {
   openGraph: {
     title: "Shop Etomidate Products — K-Pods, Powder & Liquid",
     description:
-      "EtomidatePods.com — Buy etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity, COA included. Discreet worldwide shipping.",
-    url: "https://etomidatepods.com/shop",
+      "EtomidateSolution.com — Buy etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity, COA included. Discreet worldwide shipping.",
+    url: "https://www.etomidatesolution.com/shop",
   },
   alternates: {
-    canonical: "https://etomidatepods.com/shop",
+    canonical: "https://www.etomidatesolution.com/shop",
   },
 };
 

@@ -1,4 +1,4 @@
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -6,27 +6,26 @@ import ToastProvider from "@/components/ToastProvider";
 import SocialFloat from "@/components/SocialFloat";
 import ImageProtection from "@/components/ImageProtection";
 
-const barlow = Barlow({
-  variable: "--font-barlow",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
-  style: ["normal", "italic"],
 });
 
 export const metadata = {
-  metadataBase: new URL("https://etomidatepods.com"),
+  metadataBase: new URL("https://www.etomidatesolution.com"),
   title: {
-    default: "EtomidatePods — Premium K-Pods, Powder & Liquid | EtomidatePods.com",
-    template: "%s | EtomidatePods.com",
+    default: "EtomidateSolution — Premium K-Pods, Powder & Liquid | EtomidateSolution.com",
+    template: "%s | EtomidateSolution.com",
   },
   description:
-    "EtomidatePods.com — Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity. COA certified, discreet worldwide shipping within 72h.",
+    "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity. COA certified, discreet worldwide shipping within 72h.",
   keywords: [
     "buy etomidate online",
     "etomidate for sale",
@@ -40,7 +39,7 @@ export const metadata = {
     "pharmaceutical grade etomidate powder",
     "etomidate pods",
     "buy etomidate pods",
-    "etomidatepods",
+    "etomidatesolution",
     "k pods",
     "kpods vape",
     "etomidate vape",
@@ -94,8 +93,8 @@ export const metadata = {
     "buy 16145-71-4",
     "16145-71-4 powder",
     "16145-71-4 for sale",
-    "EtomidatePods",
-    "etomidatepods.com",
+    "EtomidateSolution",
+    "etomidatesolution.com",
     "medetomidine",
     "medetomidine powder",
     "buy medetomidine",
@@ -136,23 +135,28 @@ export const metadata = {
     "research chemical vape",
     "pharmaceutical vape pods",
   ],
-  authors: [{ name: "EtomidatePods.com" }],
-  creator: "EtomidatePods.com",
-  publisher: "EtomidatePods.com",
+  authors: [{ name: "EtomidateSolution.com" }],
+  creator: "EtomidateSolution.com",
+  publisher: "EtomidateSolution.com",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://etomidatepods.com",
-    siteName: "EtomidatePods.com",
-    title: "EtomidatePods — Premium K-Pods, Powder & Liquid",
+    url: "https://www.etomidatesolution.com",
+    siteName: "EtomidateSolution.com",
+    title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidatePods.com — Premium etomidate powder, K-Pods vape cartridges & liquid. ≥99.8% purity, COA included, discreet worldwide shipping.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. ≥99.8% purity, COA included, discreet worldwide shipping.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EtomidatePods — Premium K-Pods, Powder & Liquid",
+    title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidatePods.com — Premium etomidate powder, K-Pods vape cartridges & liquid. Lab-tested ≥99.8% purity. Ships worldwide within 72h.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. Lab-tested ≥99.8% purity. Ships worldwide within 72h.",
   },
   robots: {
     index: true,
@@ -166,14 +170,7 @@ export const metadata = {
     },
   },
   alternates: {
-    canonical: "https://etomidatepods.com",
-  },
-  icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
-  },
-  verification: {
-    google: "6uz5n6ngf_ozH4xgFtl0Clt_Tm2OBYScFmgYVpqS5gk",
+    canonical: "https://www.etomidatesolution.com",
   },
 };
 
@@ -181,7 +178,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${bricolage.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -190,22 +187,22 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "EtomidatePods",
-              url: "https://etomidatepods.com",
-              logo: "https://etomidatepods.com/logo.svg",
+              name: "EtomidateSolution",
+              url: "https://www.etomidatesolution.com",
+              logo: "https://www.etomidatesolution.com/logo.svg",
               description:
                 "Supplier of lab-tested etomidate products — K-Pods vape, powder and liquid solutions with COA certification.",
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "customer service",
-                url: "https://etomidatepods.com/contact",
+                url: "https://www.etomidatesolution.com/contact",
               },
               sameAs: [],
             }),
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-navy text-bone">
+      <body className="min-h-full flex flex-col bg-canvas text-ink">
         <ImageProtection />
         <ToastProvider />
         <Navbar />

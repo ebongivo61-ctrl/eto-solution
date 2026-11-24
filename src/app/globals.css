@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0f0c21;
-  --color-navy: #1b1736;
-  --color-navy-2: #241f48;
-  --color-navy-3: #2e285a;
-  --color-line: #342e63;
-  --color-ember: #ec5a0e;
-  --color-ember-2: #ff7a2f;
-  --color-ember-3: #b94408;
-  --color-bone: #f4f1ff;
-  --color-mute: #a7a2c9;
+  --color-canvas: #fffaf5;
+  --color-sand: #f9f0e7;
+  --color-card: #ffffff;
+  --color-line: #eedfd1;
+  --color-ink: #1d1522;
+  --color-ink-2: #2c2132;
+  --color-mute: #6f6377;
+  --color-flame: #e63b1b;
+  --color-flame-2: #ff8f1f;
+  --color-flame-3: #ee1e33;
+  --color-flame-soft: #fff0e6;
 
-  --font-sans: var(--font-barlow), system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", Impact, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(29, 21, 34, 0.04), 0 12px 32px -16px rgba(29, 21, 34, 0.14);
+  --shadow-lift: 0 2px 4px rgba(29, 21, 34, 0.05), 0 28px 56px -24px rgba(230, 59, 27, 0.32);
 }
 
 :root {
-  --grid-line: rgba(255, 255, 255, 0.045);
+  --gradient-brand: linear-gradient(225deg, #fba91c 0%, #f6602a 42%, #ee1e33 100%);
 }
 
 html {
@@ -26,128 +30,168 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-navy);
-  color: var(--color-bone);
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
 
 ::selection {
-  background: var(--color-ember);
+  background: var(--color-flame);
   color: #fff;
 }
 
-/* ─── Grid backdrop (matches the logo plate) ─── */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-.bg-grid-fade {
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
-  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+:focus-visible {
+  outline: 2px solid var(--color-flame);
+  outline-offset: 3px;
 }
 
-/* ─── Slanted geometry ─── */
-.slant {
-  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+@utility bg-brand {
+  background: var(--gradient-brand);
 }
-.slant-r {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+@utility text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.cut-tl {
-  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+
+@layer components {
+/* ─── Layout ─── */
+.shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
-.cut-br {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+@media (min-width: 640px) { .shell { padding-inline: 2rem; } }
+
+/* ─── Brand surfaces ─── */
+.dot-grid {
+  background-image: radial-gradient(rgba(29, 21, 34, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
-.skew-x {
-  transform: skewX(-12deg);
+.dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
-.unskew-x {
-  transform: skewX(12deg);
+.fade-edges {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
 }
 
 /* ─── Buttons ─── */
-.btn-ember {
-  position: relative;
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.75rem;
-  font-family: var(--font-display);
+  gap: 0.55rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
   font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
   color: #fff;
-  background: var(--color-ember);
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  transition: background 0.2s ease, transform 0.2s ease;
+  background: var(--gradient-brand);
+  box-shadow: 0 10px 24px -10px rgba(238, 30, 51, 0.6);
 }
-.btn-ember:hover { background: var(--color-ember-2); transform: translateY(-1px); }
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.75rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-bone);
-  border: 1px solid var(--color-line);
-  background: rgba(255, 255, 255, 0.02);
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  transition: border-color 0.2s ease, background 0.2s ease;
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -10px rgba(238, 30, 51, 0.65); }
+.btn-outline {
+  color: var(--color-ink);
+  background: var(--color-card);
+  border-color: var(--color-line);
 }
-.btn-ghost:hover { border-color: var(--color-ember); background: rgba(236, 90, 14, 0.08); }
+.btn-outline:hover { border-color: var(--color-flame); color: var(--color-flame); }
+.btn-dark {
+  color: #fff;
+  background: var(--color-ink);
+}
+.btn-dark:hover { background: var(--color-ink-2); transform: translateY(-2px); }
+.btn-light {
+  color: var(--color-ink);
+  background: #fff;
+}
+.btn-light:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.45); }
+.btn-glass {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.16); }
+.btn-sm { padding: 0.6rem 1.15rem; font-size: 0.85rem; }
 
-/* ─── Panels ─── */
-.panel {
-  background: linear-gradient(180deg, var(--color-navy-2), var(--color-navy));
+/* ─── Cards ─── */
+.card {
+  background: var(--color-card);
   border: 1px solid var(--color-line);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-soft);
 }
-.panel-hover { transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
-.panel-hover:hover {
-  border-color: rgba(236, 90, 14, 0.6);
-  transform: translateY(-3px);
-  box-shadow: 0 20px 50px -20px rgba(236, 90, 14, 0.35);
+.card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 59, 27, 0.35);
+  box-shadow: var(--shadow-lift);
+}
+.card-dark {
+  background: var(--color-ink-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.75rem;
 }
 
 /* ─── Type helpers ─── */
-.eyebrow {
+.kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--color-ember);
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-flame);
+  background: var(--color-flame-soft);
+  border: 1px solid rgba(230, 59, 27, 0.18);
 }
-.eyebrow::before {
+.kicker::before {
   content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--color-ember);
-  transform: skewX(-30deg);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gradient-brand);
 }
-.display {
+.kicker-dark {
+  color: #ffd9c2;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.heading {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
 }
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(244, 241, 255, 0.35);
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 0.45rem;
 }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.chip-in { color: #0d7a4f; background: #e3f7ee; }
+.chip-out { color: var(--color-mute); background: var(--color-sand); }
 
 /* ─── Marquee ─── */
 @keyframes marquee {
@@ -157,40 +201,40 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 .marquee-track:hover { animation-play-state: paused; }
 
-/* ─── Glow ─── */
-@keyframes ember-pulse {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.08); }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
-.ember-glow { animation: ember-pulse 6s ease-in-out infinite; }
+.float { animation: float 6s ease-in-out infinite; }
 
-@keyframes drift {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .float { animation: none; }
+  html { scroll-behavior: auto; }
 }
-.drift { animation: drift 7s ease-in-out infinite; }
 
 /* ─── Forms ─── */
 .field {
   width: 100%;
-  background: var(--color-ink);
+  background: var(--color-card);
   border: 1px solid var(--color-line);
-  color: var(--color-bone);
-  padding: 0.9rem 1rem 0.9rem 2.75rem;
+  border-radius: 1rem;
+  color: var(--color-ink);
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
   font-size: 0.925rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.field::placeholder { color: #6c678f; }
+.field::placeholder { color: #a79cae; }
 .field:focus {
   outline: none;
-  border-color: var(--color-ember);
-  box-shadow: 0 0 0 3px rgba(236, 90, 14, 0.2);
+  border-color: var(--color-flame);
+  box-shadow: 0 0 0 4px rgba(230, 59, 27, 0.14);
 }
 .field-plain { padding-left: 1rem; }
+}
 
 /* ─── Scrollbar ─── */
 .scroll-hide::-webkit-scrollbar { display: none; }

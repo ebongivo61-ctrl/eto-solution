@@ -6,9 +6,9 @@ import HomeClient from "@/components/HomeClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "EtomidatePods — Premium K-Pods, Powder & Liquid",
+  title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
   description:
-    "EtomidatePods.com — Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity. COA certified, fast discreet worldwide shipping within 72h.",
+    "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity. COA certified, fast discreet worldwide shipping within 72h.",
   keywords: [
     "buy etomidate online",
     "etomidate for sale",
@@ -47,21 +47,21 @@ export const metadata = {
     "etomidate 33125-97-2",
   ],
   openGraph: {
-    title: "EtomidatePods — Premium K-Pods, Powder & Liquid",
+    title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidatePods.com — Premium etomidate powder, K-Pods vape cartridges & liquid. ≥99.8% purity, lab-tested with COA. Fast discreet shipping worldwide.",
-    url: "https://etomidatepods.com",
-    siteName: "EtomidatePods.com",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. ≥99.8% purity, lab-tested with COA. Fast discreet shipping worldwide.",
+    url: "https://www.etomidatesolution.com",
+    siteName: "EtomidateSolution.com",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EtomidatePods — Premium K-Pods, Powder & Liquid",
+    title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidatePods.com — Premium etomidate powder, K-Pods vape & liquid. ≥99.8% purity, lab-tested, COA included. Ships worldwide within 72h.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape & liquid. ≥99.8% purity, lab-tested, COA included. Ships worldwide within 72h.",
   },
   alternates: {
-    canonical: "https://etomidatepods.com",
+    canonical: "https://www.etomidatesolution.com",
   },
   robots: {
     index: true,
@@ -76,7 +76,7 @@ export default async function Home() {
     const siteSettings = {
       announcement: "",
       heroSubtitle: "",
-      siteName: "EtomidatePods",
+      siteName: "EtomidateSolution",
       tagline: "",
     };
     return <HomeClient products={[]} siteSettings={siteSettings} />;
@@ -100,7 +100,7 @@ export default async function Home() {
   const siteSettings = {
     announcement: raw?.announcement || "",
     heroSubtitle: raw?.heroSubtitle || "",
-    siteName: raw?.siteName || "EtomidatePods",
+    siteName: raw?.siteName || "EtomidateSolution",
     tagline: raw?.tagline || "",
   };
 

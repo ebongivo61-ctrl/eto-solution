@@ -8,11 +8,11 @@ export default function ToastProvider() {
       toastOptions={{
         duration: 3000,
         style: {
-          background: "#241f48",
-          border: "1px solid #ec5a0e",
+          background: "#1d1522",
+          border: "1px solid #2c2132",
           color: "#fff",
           fontSize: "14px",
-          borderRadius: "12px",
+          borderRadius: "16px",
           padding: "12px 16px",
         },
         success: { iconTheme: { primary: "#22c55e", secondary: "#fff" } },

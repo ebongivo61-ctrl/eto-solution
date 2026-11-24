@@ -2,19 +2,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { FaFlask, FaVial, FaTint, FaAppleAlt } from "react-icons/fa";
-import { FiChevronRight, FiSearch, FiX, FiGrid, FiList } from "react-icons/fi";
+import { FiChevronRight, FiSearch, FiX, FiGrid, FiList, FiArrowRight } from "react-icons/fi";
 import gsap from "gsap";
-import { ProductTile } from "@/components/HomeClient";
-import ProductCard from "@/components/ProductCard";
-
-const categoryInfo = {
-  powder: { label: "Powder / Crystal", icon: FaFlask, desc: "High-purity etomidate crystal for research and clinical use." },
-  vape: { label: "K-Pods / Vape", icon: FaVial, desc: "Precision-formulated cartridges and K-Pod systems." },
-  liquid: { label: "Liquid", icon: FaTint, desc: "Pharmaceutical-grade liquid solutions in sealed vials." },
-  "vape flavours": { label: "Vape Flavours", icon: FaAppleAlt, desc: "Flavoured pod range in fruit and specialty profiles." },
-};
-const order = ["powder", "vape", "liquid", "vape flavours"];
+import ProductCard, { ProductTile } from "@/components/ProductCard";
+import { CATEGORIES, CATEGORY_ORDER, priceRange } from "@/lib/categories";
 
 export default function ShopClient({ products }) {
   const searchParams = useSearchParams();
@@ -25,7 +16,7 @@ export default function ShopClient({ products }) {
   const [stockOnly, setStockOnly] = useState(false);
   const gridRef = useRef(null);
 
-  const categories = order.filter((c) => products.some((p) => p.category === c));
+  const categories = CATEGORY_ORDER.filter((c) => products.some((p) => p.category === c));
 
   const visible = useMemo(() => {
     let list = products.filter((p) => (filter === "all" || p.category === filter));
@@ -34,7 +25,7 @@ export default function ShopClient({ products }) {
       const q = query.toLowerCase();
       list = list.filter((p) => p.name.toLowerCase().includes(q) || (p.shortDescription || "").toLowerCase().includes(q));
     }
-    const price = (p) => (p.sizes?.length ? Math.min(...p.sizes.map((s) => s.price || 0)) : p.price || 0);
+    const price = (p) => priceRange(p).from;
     if (sort === "low") list = [...list].sort((a, b) => price(a) - price(b));
     if (sort === "high") list = [...list].sort((a, b) => price(b) - price(a));
     if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
@@ -45,118 +36,109 @@ export default function ShopClient({ products }) {
     if (!gridRef.current) return;
     const cards = gridRef.current.querySelectorAll(".product-card");
     gsap.killTweensOf(cards);
-    gsap.fromTo(cards, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: "power3.out", clearProps: "transform" });
+    gsap.fromTo(cards, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.04, ease: "power3.out", clearProps: "transform" });
   }, [visible, view]);
 
-  const active = filter !== "all" ? categoryInfo[filter] : null;
+  const active = filter !== "all" ? CATEGORIES[filter] : null;
 
   return (
-    <div className="min-h-screen bg-navy">
-      {/* Header band */}
-      <div className="relative overflow-hidden border-b border-line bg-ink">
-        <div className="absolute inset-0 bg-grid bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <nav className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-display text-mute mb-6">
-            <Link href="/" className="hover:text-bone">Home</Link>
-            <FiChevronRight className="w-3 h-3 text-ember" />
-            <span className="text-bone">Shop</span>
-            {active && (<><FiChevronRight className="w-3 h-3 text-ember" /><span className="text-ember">{active.label}</span></>)}
+    <div className="min-h-screen">
+      {/* Header */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 dot-grid fade-edges pointer-events-none" />
+        <div className="shell relative pt-12 pb-10 text-center">
+          <nav className="flex items-center justify-center gap-1.5 text-xs font-medium text-mute mb-6" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-ink">Home</Link>
+            <FiChevronRight className="w-3 h-3" />
+            <span className={active ? "" : "text-ink"}>Shop</span>
+            {active && (<><FiChevronRight className="w-3 h-3" /><span className="text-flame">{active.label}</span></>)}
           </nav>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div>
-              <span className="eyebrow">{active ? "Category" : "Full catalogue"}</span>
-              <h1 className="display text-6xl md:text-7xl mt-4">{active ? active.label : <>All <span className="text-ember">products.</span></>}</h1>
-              <p className="mt-4 text-mute max-w-xl">{active ? active.desc : "Lab-tested, COA-certified etomidate in every format. Dispatched within 72h in plain packaging."}</p>
-            </div>
-            <div className="relative w-full lg:w-80">
-              <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-mute" />
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products…" className="field cut-br" />
-              {query && <button onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-bone"><FiX /></button>}
+          <span className="kicker">{active ? "Category" : "Full catalogue"}</span>
+          <h1 className="heading text-5xl md:text-6xl mt-5">{active ? active.label : <>All <span className="text-gradient">products.</span></>}</h1>
+          <p className="mt-4 text-mute max-w-xl mx-auto">{active ? active.blurb : "Lab-tested, COA-certified etomidate in every format. Dispatched within 72h in plain packaging."}</p>
+
+          <div className="relative mt-8 mx-auto max-w-xl">
+            <FiSearch className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-mute" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products…" aria-label="Search products" className="field !rounded-full !pl-12 !pr-12 !py-4 shadow-soft" />
+            {query && <button onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-4 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full text-mute hover:bg-sand hover:text-ink"><FiX /></button>}
+          </div>
+        </div>
+      </div>
+
+      {/* Filter bar */}
+      <div className="sticky top-[5.25rem] z-30 px-3 sm:px-5">
+        <div className="mx-auto max-w-[76rem] card !rounded-[1.5rem] p-2 flex flex-col lg:flex-row lg:items-center gap-2">
+          <ul className="flex gap-1.5 overflow-x-auto scroll-hide flex-1">
+            <FilterPill on={filter === "all"} onClick={() => setFilter("all")} label="Everything" count={products.length} />
+            {categories.map((c) => {
+              const Icon = CATEGORIES[c].icon;
+              return <FilterPill key={c} on={filter === c} onClick={() => setFilter(c)} label={CATEGORIES[c].short} count={products.filter((p) => p.category === c).length} icon={<Icon className="w-3.5 h-3.5" />} />;
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2 px-1 lg:px-0">
+            <label className="flex items-center gap-2 cursor-pointer select-none text-sm font-medium text-mute whitespace-nowrap">
+              <input type="checkbox" checked={stockOnly} onChange={(e) => setStockOnly(e.target.checked)} className="sr-only peer" />
+              <span className="w-10 h-6 flex items-center rounded-full px-1 bg-line transition-colors peer-checked:bg-flame peer-focus-visible:outline-2 peer-focus-visible:outline-flame">
+                <span className={`w-4 h-4 rounded-full bg-white shadow transition-transform ${stockOnly ? "translate-x-4" : ""}`} />
+              </span>
+              In stock
+            </label>
+            <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort products" className="ml-auto lg:ml-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink cursor-pointer focus:outline-none focus:border-flame">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+            <div className="flex items-center rounded-full border border-line p-0.5">
+              <button onClick={() => setView("grid")} className={`p-2 rounded-full ${view === "grid" ? "bg-ink text-white" : "text-mute hover:text-ink"}`} aria-label="Grid view" aria-pressed={view === "grid"}><FiGrid className="w-4 h-4" /></button>
+              <button onClick={() => setView("list")} className={`p-2 rounded-full ${view === "list" ? "bg-ink text-white" : "text-mute hover:text-ink"}`} aria-label="List view" aria-pressed={view === "list"}><FiList className="w-4 h-4" /></button>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-12 gap-10">
-        {/* Sidebar filters */}
-        <aside className="lg:col-span-3">
-          <div className="lg:sticky lg:top-28 space-y-8">
-            <div>
-              <h3 className="font-display uppercase tracking-[0.25em] text-xs text-ember mb-4">Category</h3>
-              <ul className="flex lg:flex-col gap-2 overflow-x-auto scroll-hide -mx-4 px-4 lg:mx-0 lg:px-0">
-                <FilterBtn on={filter === "all"} onClick={() => setFilter("all")} label="Everything" count={products.length} />
-                {categories.map((c) => {
-                  const Icon = categoryInfo[c].icon;
-                  return <FilterBtn key={c} on={filter === c} onClick={() => setFilter(c)} label={categoryInfo[c].label} count={products.filter((p) => p.category === c).length} icon={<Icon className="w-4 h-4" />} />;
-                })}
-              </ul>
-            </div>
+      {/* Results */}
+      <div className="shell py-10">
+        <p className="mb-6 text-sm text-mute"><span className="text-ink font-bold">{visible.length}</span> {visible.length === 1 ? "product" : "products"}</p>
 
-            <div>
-              <h3 className="font-display uppercase tracking-[0.25em] text-xs text-ember mb-4">Sort</h3>
-              <select value={sort} onChange={(e) => setSort(e.target.value)} className="field field-plain cut-br cursor-pointer">
-                <option value="featured">Featured</option>
-                <option value="low">Price: low to high</option>
-                <option value="high">Price: high to low</option>
-                <option value="name">Name A–Z</option>
-              </select>
+        <div ref={gridRef}>
+          {visible.length === 0 ? (
+            <div className="card p-14 text-center">
+              <p className="heading text-3xl">Nothing matches.</p>
+              <p className="text-mute mt-2 text-sm">Try a different category or clear your search.</p>
+              <button onClick={() => { setFilter("all"); setQuery(""); setStockOnly(false); }} className="btn btn-outline btn-sm mt-6">Reset filters</button>
             </div>
-
-            <label className="flex items-center gap-3 cursor-pointer select-none">
-              <span className={`w-10 h-6 flex items-center px-1 transition-colors ${stockOnly ? "bg-ember" : "bg-navy-3"}`} onClick={() => setStockOnly(!stockOnly)}>
-                <span className={`w-4 h-4 bg-white transition-transform ${stockOnly ? "translate-x-4" : ""}`} />
-              </span>
-              <span className="text-sm text-mute">In stock only</span>
-            </label>
-
-            <div className="hidden lg:block panel cut-tl p-5">
-              <p className="font-display uppercase tracking-[0.2em] text-xs text-ember">Bulk pricing</p>
-              <p className="text-sm text-mute mt-2 leading-relaxed">Ordering for a facility? Message us for wholesale tiers and consolidated shipping.</p>
-              <Link href="/contact" className="mt-4 inline-flex text-sm font-display uppercase tracking-[0.15em] text-bone hover:text-ember">Request a quote →</Link>
+          ) : view === "grid" ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {visible.map((p) => <ProductTile key={p._id} product={p} />)}
             </div>
+          ) : (
+            <div className="space-y-4">
+              {visible.map((p) => <ProductCard key={p._id} product={p} />)}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-14 rounded-[2rem] bg-sand border border-line p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p className="font-display font-bold text-2xl text-ink">Ordering for a facility?</p>
+            <p className="text-sm text-mute mt-1.5 max-w-md">Message us for wholesale tiers and consolidated shipping.</p>
           </div>
-        </aside>
-
-        {/* Results */}
-        <div className="lg:col-span-9">
-          <div className="flex items-center justify-between mb-6 text-sm text-mute">
-            <span><span className="text-bone font-semibold">{visible.length}</span> {visible.length === 1 ? "product" : "products"}</span>
-            <div className="flex items-center gap-1 border border-line">
-              <button onClick={() => setView("grid")} className={`p-2 ${view === "grid" ? "bg-ember text-white" : "hover:text-bone"}`} aria-label="Grid view"><FiGrid /></button>
-              <button onClick={() => setView("list")} className={`p-2 ${view === "list" ? "bg-ember text-white" : "hover:text-bone"}`} aria-label="List view"><FiList /></button>
-            </div>
-          </div>
-
-          <div ref={gridRef}>
-            {visible.length === 0 ? (
-              <div className="panel cut-br p-16 text-center">
-                <p className="display text-3xl">Nothing matches.</p>
-                <p className="text-mute mt-2 text-sm">Try a different category or clear your search.</p>
-                <button onClick={() => { setFilter("all"); setQuery(""); setStockOnly(false); }} className="btn-ghost mt-6 !py-2.5 text-sm">Reset filters</button>
-              </div>
-            ) : view === "grid" ? (
-              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                {visible.map((p) => <ProductTile key={p._id} product={p} />)}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {visible.map((p) => <ProductCard key={p._id} product={p} />)}
-              </div>
-            )}
-          </div>
+          <Link href="/contact" className="btn btn-dark self-start sm:self-auto">Request a quote <FiArrowRight className="w-4 h-4" /></Link>
         </div>
       </div>
     </div>
   );
 }
 
-function FilterBtn({ on, onClick, label, count, icon }) {
+function FilterPill({ on, onClick, label, count, icon }) {
   return (
     <li className="shrink-0">
-      <button onClick={onClick} className={`w-full flex items-center gap-3 px-4 py-3 border text-left font-display uppercase tracking-[0.12em] text-sm transition-all cut-br ${on ? "bg-ember border-ember text-white" : "border-line text-mute hover:text-bone hover:border-mute"}`}>
+      <button onClick={onClick} aria-pressed={on} className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${on ? "bg-brand text-white" : "text-mute hover:bg-sand hover:text-ink"}`}>
         {icon}
         {label}
-        <span className={`ml-auto text-xs ${on ? "text-white/70" : "opacity-60"}`}>{count}</span>
+        <span className={`text-xs font-semibold ${on ? "text-white/75" : "opacity-60"}`}>{count}</span>
       </button>
     </li>
   );

@@ -3,7 +3,7 @@ import dbConnect from "@/lib/mongodb";
 import Product from "@/models/Product";
 import ProductDetailClient from "./ProductDetailClient";
 
-const BASE_URL = "https://etomidatepods.com";
+const BASE_URL = "https://www.etomidatesolution.com";
 
 async function getProduct(slug) {
   try {
@@ -22,13 +22,13 @@ export async function generateMetadata({ params }) {
 
   if (!product) {
     return {
-      title: "Product Not Found | EtomidatePods.com",
+      title: "Product Not Found | EtomidateSolution.com",
       description: "The product you are looking for could not be found.",
     };
   }
 
   const priceFrom = product.sizes?.[0]?.price || product.price || 0;
-  const title = `${product.name} — Buy Online | EtomidatePods.com`;
+  const title = `${product.name} — Buy Online | EtomidateSolution.com`;
   const description = product.shortDescription
     ? `${product.shortDescription} From €${priceFrom}. ≥99.8% purity, COA included. Discreet worldwide shipping.`
     : `Buy ${product.name} online. Pharmaceutical-grade, lab-tested ≥99.8% purity. COA included. From €${priceFrom}. Discreet worldwide shipping.`;
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `${BASE_URL}/shop/${slug}`,
-      siteName: "EtomidatePods.com",
+      siteName: "EtomidateSolution.com",
       type: "website",
       images: product.image ? [{ url: `${BASE_URL}${product.image}`, alt: product.name }] : undefined,
     },
@@ -70,9 +70,9 @@ export default async function ProductPage({ params }) {
 
   if (!product) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-32 text-center">
-        <h1 className="display text-5xl mb-4">Product not found</h1>
-        <Link href="/shop" className="btn-ghost">Back to shop</Link>
+      <div className="shell py-32 text-center">
+        <h1 className="heading text-5xl mb-6">Product not found</h1>
+        <Link href="/shop" className="btn btn-outline">Back to shop</Link>
       </div>
     );
   }
@@ -85,7 +85,7 @@ export default async function ProductPage({ params }) {
     description: product.shortDescription || product.description,
     image: product.image ? `${BASE_URL}${product.image}` : `${BASE_URL}/logo.svg`,
     category: product.category,
-    brand: { "@type": "Brand", name: "EtomidatePods" },
+    brand: { "@type": "Brand", name: "EtomidateSolution" },
     offers: product.sizes?.length
       ? product.sizes.map((s) => ({
           "@type": "Offer",

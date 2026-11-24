@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Admin Dashboard — EtomidatePods",
+  title: "Admin Dashboard — EtomidateSolution",
 };
 
 export default function AdminLayout({ children }) {
