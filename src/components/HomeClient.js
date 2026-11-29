@@ -10,6 +10,7 @@ import { FaWhatsapp, FaTelegramPlane, FaBitcoin } from "react-icons/fa";
 import gsap from "gsap";
 import { LogoMark } from "@/components/Logo";
 import { HomeProductCard } from "@/components/ProductCard";
+import ProtectedImage from "@/components/ProtectedImage";
 import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
 import { SITE, TELEGRAM_URL, WHATSAPP_URL } from "@/lib/site";
 
@@ -181,21 +182,29 @@ function CategoryCards({ products }) {
           title={<>Four formats, <span className="text-gradient">one standard.</span></>}
           action={<Link href="/shop" className="btn btn-outline btn-sm self-start md:self-auto">View all products <FiArrowUpRight className="w-4 h-4" /></Link>}
         />
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {cats.map((c, i) => {
             const Icon = c.icon;
+            const img = products.find((p) => p.category === c.key && p.image)?.image;
             return (
               <motion.div key={c.key} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} custom={i}>
-                <Link href={`/shop?category=${encodeURIComponent(c.key)}`} className="group card card-hover flex items-center gap-5 sm:gap-6 p-6 sm:p-7 h-full">
-                  <span className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center rounded-3xl bg-flame-soft text-flame transition-colors group-hover:bg-brand group-hover:text-white">
-                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
+                <Link href={`/shop?category=${encodeURIComponent(c.key)}`} className="group card card-hover relative block h-80 overflow-hidden image-container no-context-menu">
+                  {img ? (
+                    <ProtectedImage src={img} alt={c.label} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  ) : (
+                    <span className="absolute inset-0 flex items-center justify-center bg-flame-soft text-flame dot-grid">
+                      <Icon className="w-14 h-14" />
+                    </span>
+                  )}
+                  <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
+                  <span className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur text-white transition-all group-hover:bg-brand group-hover:rotate-45">
+                    <FiArrowUpRight className="w-4 h-4" />
                   </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block text-xs font-semibold text-mute">{c.count} {c.count === 1 ? "product" : "products"}</span>
-                    <span className="block font-display font-bold text-2xl text-ink mt-0.5">{c.label}</span>
-                    <span className="block text-sm text-mute mt-1.5 leading-relaxed">{c.blurb}</span>
+                  <span className="absolute inset-x-0 bottom-0 p-6">
+                    <span className="block text-xs font-semibold text-white/70">{c.count} {c.count === 1 ? "product" : "products"}</span>
+                    <span className="block heading text-3xl text-white mt-1">{c.label}</span>
+                    <span className="block text-sm text-white/75 mt-1.5 leading-relaxed line-clamp-2">{c.blurb}</span>
                   </span>
-                  <FiArrowUpRight className="w-5 h-5 shrink-0 text-mute transition-all group-hover:text-flame group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </motion.div>
             );
