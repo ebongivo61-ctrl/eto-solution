@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import { FiUser, FiSend, FiMessageSquare, FiLoader, FiCheckCircle, FiArrowRight, FiArrowUpRight, FiClock } from "react-icons/fi";
 import { FaWhatsapp, FaTelegramPlane } from "react-icons/fa";
-import { TELEGRAM_URL, WHATSAPP_URL } from "@/lib/site";
+import { TELEGRAM_URL, WHATSAPP_URL, whatsappOrderUrl } from "@/lib/site";
 
 const faqs = [
   { q: "How long does shipping take?", a: "Orders are processed within 72h. Standard delivery is 3–7 business days within Europe; 7–14 days elsewhere." },
@@ -28,21 +28,19 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.name, contact: form.phone, subject: form.subject, message: form.message }) });
-      if (res.ok) {
-        setSent(true);
-        setForm({ name: "", phone: "", subject: "", message: "" });
-        toast.success("Message sent successfully!");
-      } else toast.error("Failed to send message.");
-    } catch {
-      toast.error("Network error. Please try again.");
-    } finally {
-      setSubmitting(false);
+    const text = `New enquiry — EtomidateSolution\n\nName: ${form.name}\nContact: ${form.phone}\nSubject: ${form.subject}\n\n${form.message}`;
+    const url = whatsappOrderUrl(text);
+    if (!url) {
+      toast.error("WhatsApp is not configured yet.");
+      return;
     }
+    setSubmitting(true);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSubmitting(false);
+    setSent(true);
+    setForm({ name: "", phone: "", subject: "", message: "" });
   };
 
   const channels = [
@@ -59,7 +57,7 @@ export default function ContactPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="kicker">Contact</span>
             <h1 className="heading text-5xl md:text-7xl mt-5">Talk to a <span className="text-gradient">human.</span></h1>
-            <p className="mt-6 text-lg text-mute max-w-2xl mx-auto">Orders, bulk quotes, shipping questions or technical guidance — pick a channel. Chat apps are fastest; the form reaches the same team.</p>
+            <p className="mt-6 text-lg text-mute max-w-2xl mx-auto">Orders, bulk quotes, shipping questions or technical guidance — pick a channel, or fill the form and it lands straight in our WhatsApp.</p>
           </motion.div>
         </div>
       </section>
@@ -133,8 +131,8 @@ export default function ContactPage() {
             {sent ? (
               <motion.div key="ok" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="card p-14 text-center">
                 <span className="mx-auto w-20 h-20 flex items-center justify-center rounded-full bg-brand text-white"><FiCheckCircle className="w-9 h-9" /></span>
-                <h2 className="heading text-5xl mt-8">Message received.</h2>
-                <p className="text-mute mt-3 max-w-sm mx-auto">Thanks for reaching out — the team will reply within 24 hours.</p>
+                <h2 className="heading text-5xl mt-8">Opening WhatsApp.</h2>
+                <p className="text-mute mt-3 max-w-sm mx-auto">Your message is ready — press send in WhatsApp and the team replies within 2 hours.</p>
                 <button onClick={() => setSent(false)} className="btn btn-outline mt-8">Send another <FiArrowRight className="w-4 h-4" /></button>
               </motion.div>
             ) : (
@@ -172,10 +170,10 @@ export default function ContactPage() {
                 </label>
 
                 <button type="submit" disabled={submitting} className="btn btn-primary w-full mt-6 disabled:opacity-50">
-                  {submitting ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiSend className="w-4 h-4" />}
-                  {submitting ? "Sending…" : "Send message"}
+                  {submitting ? <FiLoader className="w-4 h-4 animate-spin" /> : <FaWhatsapp className="w-4 h-4" />}
+                  {submitting ? "Opening…" : "Send via WhatsApp"}
                 </button>
-                <p className="mt-4 text-center text-xs text-mute">Encrypted in transit &middot; Never shared &middot; Reply within 24h</p>
+                <p className="mt-4 text-center text-xs text-mute">Opens WhatsApp with your message &middot; Never shared &middot; Reply within 2h</p>
               </motion.form>
             )}
           </AnimatePresence>
