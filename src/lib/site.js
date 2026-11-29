@@ -2,12 +2,12 @@ export const SITE = {
   name: "EtomidateSolution",
   domain: "etomidatesolution.com",
   url: "https://www.etomidatesolution.com",
-  whatsappNumber: "13468721280",
-  whatsappDisplay: "+1 346 872 1280",
-  telegramUsername: "Zhong5cla",
+  whatsappNumber: "14323739073",
+  whatsappDisplay: "+1 432 373 9073",
+  telegramUsername: "",
 };
 
-export const WHATSAPP_URL = `https://wa.me/${SITE.whatsappNumber}`;
-export const TELEGRAM_URL = `https://t.me/${SITE.telegramUsername}`;
+export const WHATSAPP_URL = SITE.whatsappNumber ? `https://wa.me/${SITE.whatsappNumber}` : "";
+export const TELEGRAM_URL = SITE.telegramUsername ? `https://t.me/${SITE.telegramUsername}` : "";
 
-export const whatsappOrderUrl = (text) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+export const whatsappOrderUrl = (text) => (WHATSAPP_URL ? `${WHATSAPP_URL}?text=${encodeURIComponent(text)}` : "");

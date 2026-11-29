@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "About EtomidateSolution — Trusted Etomidate Supplier Since 2019 | EtomidateSolution.com",
   description:
-    "EtomidateSolution.com has been a trusted name in pharmaceutical-grade etomidate since 2019. Learn about our GMP-certified lab sourcing, rigorous quality testing, and commitment to ≥99.8% purity with every product.",
+    "EtomidateSolution.com has been a trusted name in pharmaceutical-grade etomidate since 2019. Learn about our GMP-certified lab sourcing, rigorous quality testing, and commitment to 99.8% purity with every product.",
   keywords: [
     "trusted etomidate supplier",
     "reliable etomidate vendor",
@@ -27,7 +27,7 @@ export const metadata = {
   openGraph: {
     title: "About EtomidateSolution — Quality & Trust Since 2019",
     description:
-      "GMP-certified lab sourcing, ≥99.8% purity, COA with every order. Learn why researchers worldwide trust EtomidateSolution.com.",
+      "GMP-certified lab sourcing, 99.8% purity, COA with every order. Learn why researchers worldwide trust EtomidateSolution.com.",
     url: "https://www.etomidatesolution.com/about",
   },
   alternates: {

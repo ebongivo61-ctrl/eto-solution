@@ -60,10 +60,10 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hidden lg:flex w-10 h-10 items-center justify-center rounded-full text-mute hover:text-[#1faa59] hover:bg-sand transition-colors">
+            <a href={WHATSAPP_URL || undefined} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hidden lg:flex w-10 h-10 items-center justify-center rounded-full text-mute hover:text-[#1faa59] hover:bg-sand transition-colors">
               <FaWhatsapp className="w-[18px] h-[18px]" />
             </a>
-            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hidden lg:flex w-10 h-10 items-center justify-center rounded-full text-mute hover:text-[#2aa3e0] hover:bg-sand transition-colors">
+            <a href={TELEGRAM_URL || undefined} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hidden lg:flex w-10 h-10 items-center justify-center rounded-full text-mute hover:text-[#2aa3e0] hover:bg-sand transition-colors">
               <FaTelegramPlane className="w-[18px] h-[18px]" />
             </a>
             <Link href="/shop" className="btn btn-primary btn-sm hidden sm:inline-flex">
@@ -106,8 +106,8 @@ export default function Navbar() {
               ))}
             </nav>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><FaWhatsapp className="text-[#1faa59]" /> WhatsApp</a>
-              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><FaTelegramPlane className="text-[#2aa3e0]" /> Telegram</a>
+              <a href={WHATSAPP_URL || undefined} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><FaWhatsapp className="text-[#1faa59]" /> WhatsApp</a>
+              <a href={TELEGRAM_URL || undefined} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><FaTelegramPlane className="text-[#2aa3e0]" /> Telegram</a>
             </div>
             <Link href="/shop" className="btn btn-primary w-full mt-2">Order now <FiArrowRight className="w-4 h-4" /></Link>
           </motion.div>

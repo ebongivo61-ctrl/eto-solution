@@ -9,7 +9,7 @@ import { BsHeadset, BsBoxSeam } from "react-icons/bs";
 import { FaWhatsapp, FaTelegramPlane, FaBitcoin } from "react-icons/fa";
 import gsap from "gsap";
 import { LogoMark } from "@/components/Logo";
-import { ProductTile } from "@/components/ProductCard";
+import { HomeProductCard } from "@/components/ProductCard";
 import { CATEGORIES, CATEGORY_ORDER } from "@/lib/categories";
 import { SITE, TELEGRAM_URL, WHATSAPP_URL } from "@/lib/site";
 
@@ -18,7 +18,7 @@ const rise = {
   visible: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] } }),
 };
 
-const ticker = ["≥99.8% purity", "COA with every batch", "Ships within 72h", "50+ countries", "Plain packaging", "Bitcoin accepted", "Human support 24/7"];
+const ticker = ["99.8% purity", "COA with every batch", "Ships within 72h", "50+ countries", "Plain packaging", "Bitcoin accepted", "Human support 24/7"];
 
 export default function HomeClient({ products = [], siteSettings = {} }) {
   const settings = siteSettings || {};
@@ -62,7 +62,7 @@ function Hero({ announcement, subtitle, productCount }) {
   };
 
   const stats = [
-    ["≥99.8%", "minimum purity"],
+    ["99.8%", "minimum purity"],
     ["72h", "dispatch window"],
     [productCount > 0 ? `${productCount}` : "4", productCount > 0 ? "products in stock" : "product formats"],
     ["50+", "countries served"],
@@ -70,6 +70,8 @@ function Hero({ announcement, subtitle, productCount }) {
 
   return (
     <section className="relative overflow-hidden">
+      <img src="/hero-bg.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-top" />
+      <div className="absolute inset-0 bg-gradient-to-b from-canvas/80 via-canvas/65 to-canvas/95" />
       <div className="absolute inset-x-0 top-0 h-[38rem] dot-grid fade-edges pointer-events-none" />
       <div className="absolute left-1/2 top-24 -translate-x-1/2 w-[46rem] h-[22rem] rounded-full bg-flame-2/20 blur-[120px] pointer-events-none" />
 
@@ -110,10 +112,10 @@ function Hero({ announcement, subtitle, productCount }) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            className="relative lg:col-span-2 lg:row-span-2 min-h-[20rem] rounded-[2rem] bg-brand text-white overflow-hidden p-8 sm:p-10 flex flex-col justify-between"
+            className="relative lg:col-span-2 lg:row-span-2 min-h-[20rem] rounded-[2rem] text-white overflow-hidden p-8 sm:p-10 flex flex-col justify-between"
           >
-            <div className="absolute inset-0 dot-grid-light opacity-60" />
-            <LogoMark className="absolute -right-6 -bottom-10 h-[19rem] w-auto opacity-25 float" mono="#ffffff" />
+            <img src="/banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-br from-ink/90 via-ink/60 to-flame-3/70" />
             <div className="relative">
               <p className="text-sm font-semibold text-white/80">Every parcel includes</p>
               <p className="heading text-4xl sm:text-5xl mt-3 max-w-sm">A certificate of analysis for your batch.</p>
@@ -258,7 +260,7 @@ function ProductShelf({ products }) {
         </ul>
 
         <div ref={gridRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {list.map((p) => <ProductTile key={p._id || p.slug} product={p} />)}
+          {list.map((p) => <HomeProductCard key={p._id || p.slug} product={p} />)}
         </div>
 
         <div className="mt-10 text-center">
@@ -375,8 +377,8 @@ function PromiseSection() {
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><FaWhatsapp className="w-4 h-4" /> Talk to us</a>
-            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline"><FaTelegramPlane className="w-4 h-4" /> Telegram</a>
+            <a href={WHATSAPP_URL || undefined} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><FaWhatsapp className="w-4 h-4" /> Talk to us</a>
+            <a href={TELEGRAM_URL || undefined} target="_blank" rel="noopener noreferrer" className="btn btn-outline"><FaTelegramPlane className="w-4 h-4" /> Telegram</a>
           </div>
         </motion.div>
 

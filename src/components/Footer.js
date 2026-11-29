@@ -43,8 +43,8 @@ export default function Footer() {
               </h2>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><FaWhatsapp className="w-4 h-4" /> WhatsApp</a>
-              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-glass"><FaTelegramPlane className="w-4 h-4" /> Telegram</a>
+              <a href={WHATSAPP_URL || undefined} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><FaWhatsapp className="w-4 h-4" /> WhatsApp</a>
+              <a href={TELEGRAM_URL || undefined} target="_blank" rel="noopener noreferrer" className="btn btn-glass"><FaTelegramPlane className="w-4 h-4" /> Telegram</a>
             </div>
           </div>
 

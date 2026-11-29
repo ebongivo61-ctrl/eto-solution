@@ -99,7 +99,8 @@ export default function OrderPage() {
     e.preventDefault();
     const message = buildOrderMessage();
     if (channel === "whatsapp") {
-      window.open(whatsappOrderUrl(message), "_blank", "noopener,noreferrer");
+      const url = whatsappOrderUrl(message);
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
       toast.success("Opening WhatsApp — send the message to confirm your order!");
     } else {
       // Telegram does not allow pre-filled text in user chat links — open the
@@ -107,7 +108,7 @@ export default function OrderPage() {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(message).catch(() => {});
       }
-      window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
+      if (TELEGRAM_URL) window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
       toast.success("Opening Telegram — your order is copied! Just paste (Ctrl+V) in the chat and send.", { duration: 6000 });
     }
   };

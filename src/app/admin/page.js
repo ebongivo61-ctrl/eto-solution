@@ -461,7 +461,7 @@ function ProductsTab({ products, onRefresh }) {
           </div>
           <div>
             <label className="block text-xs text-mute mb-1.5">Specifications (one per line)</label>
-            <textarea rows={3} value={addForm.specifications} onChange={(e) => setAddForm({ ...addForm, specifications: e.target.value })} className={inputCls} placeholder={"Purity: ≥99.8% (HPLC verified)\nForm: Fine white crystalline powder\nCertificate of Analysis included"} />
+            <textarea rows={3} value={addForm.specifications} onChange={(e) => setAddForm({ ...addForm, specifications: e.target.value })} className={inputCls} placeholder={"Purity: 99.8% (HPLC verified)\nForm: Fine white crystalline powder\nCertificate of Analysis included"} />
           </div>
           <div>
             <label className="block text-xs text-mute mb-1.5">Product Image</label>

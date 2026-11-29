@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Shop Etomidate Products — K-Pods, Powder & Liquid | EtomidateSolution.com",
   description:
-    "Shop premium etomidate products at EtomidateSolution.com. Etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity, COA with every order. Discreet worldwide shipping.",
+    "Shop premium etomidate products at EtomidateSolution.com. Etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested 99.8% purity, COA with every order. Discreet worldwide shipping.",
   keywords: [
     "buy etomidate powder",
     "etomidate powder for sale",
@@ -68,7 +68,7 @@ export const metadata = {
   openGraph: {
     title: "Shop Etomidate Products — K-Pods, Powder & Liquid",
     description:
-      "EtomidateSolution.com — Buy etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity, COA included. Discreet worldwide shipping.",
+      "EtomidateSolution.com — Buy etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested 99.8% purity, COA included. Discreet worldwide shipping.",
     url: "https://www.etomidatesolution.com/shop",
   },
   alternates: {

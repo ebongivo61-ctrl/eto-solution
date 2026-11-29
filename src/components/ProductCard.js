@@ -53,6 +53,34 @@ export function ProductTile({ product }) {
   );
 }
 
+export function HomeProductCard({ product }) {
+  const { from, to } = priceRange(product);
+  return (
+    <article className="product-card group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
+      <div className="relative isolate p-3 pb-0">
+        <Media product={product} className="aspect-[5/4]" />
+        <span className="absolute left-5 top-5"><Stock inStock={product.inStock} /></span>
+      </div>
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-mute">
+          <span aria-hidden="true" className="h-0.5 w-6 bg-brand" />{categoryLabel(product.category)}
+        </p>
+        <h3 className="heading mt-2 text-2xl text-ink">{product.name}</h3>
+        <p className="mb-5 mt-2 line-clamp-2 text-sm leading-relaxed text-mute">{product.shortDescription || product.description}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-line pt-4">
+          <div>
+            <span className="block text-xs text-mute">{from === to ? "Price" : "From"}</span>
+            <span className="font-display text-xl font-bold tabular-nums text-ink">€{from.toFixed(2)}</span>
+          </div>
+          <Link href={`/shop/${product.slug}`} aria-label={`${product.inStock ? "Shop now" : "View details"}: ${product.name}`} className="btn btn-dark btn-sm min-h-11">
+            {product.inStock ? "Shop now" : "View details"} <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 /* List row */
 export default function ProductCard({ product }) {
   const { from } = priceRange(product);

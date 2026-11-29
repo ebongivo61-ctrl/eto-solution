@@ -13,14 +13,25 @@ export default function SocialFloat() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <>
+      <a
+        href={TELEGRAM_URL || undefined}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Telegram"
+        className="fixed bottom-5 left-5 z-50 w-14 h-14 flex items-center justify-center rounded-full text-white shadow-lift transition-transform hover:scale-105"
+        style={{ background: "#2aa3e0" }}
+      >
+        <FaTelegramPlane className="w-6 h-6" />
+      </a>
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
         <div className="card p-2 w-56">
           <p className="px-3 pt-2 pb-1 text-xs font-semibold text-mute">Chat with us</p>
           {links.map((link) => {
             const Icon = link.icon;
             return (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-sand transition-colors">
+              <a key={link.label} href={link.href || undefined} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl px-3 py-2.5 hover:bg-sand transition-colors">
                 <span className="w-10 h-10 flex items-center justify-center rounded-full text-white" style={{ background: link.color }}>
                   <Icon className="w-5 h-5" />
                 </span>
@@ -39,6 +50,7 @@ export default function SocialFloat() {
       >
         {open ? <FiX className="w-6 h-6" /> : <FiMessageCircle className="w-6 h-6" />}
       </button>
-    </div>
+      </div>
+    </>
   );
 }

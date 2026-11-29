@@ -25,7 +25,7 @@ export const metadata = {
     template: "%s | EtomidateSolution.com",
   },
   description:
-    "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity. COA certified, discreet worldwide shipping within 72h.",
+    "Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested 99.8% purity, COA certified, discreet worldwide shipping in 72h.",
   keywords: [
     "buy etomidate online",
     "etomidate for sale",
@@ -150,13 +150,13 @@ export const metadata = {
     siteName: "EtomidateSolution.com",
     title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. ≥99.8% purity, COA included, discreet worldwide shipping.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. 99.8% purity, COA included, discreet worldwide shipping.",
   },
   twitter: {
     card: "summary_large_image",
     title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. Lab-tested ≥99.8% purity. Ships worldwide within 72h.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. Lab-tested 99.8% purity. Ships worldwide within 72h.",
   },
   robots: {
     index: true,

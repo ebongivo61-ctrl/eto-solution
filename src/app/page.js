@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
   description:
-    "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested ≥99.8% purity. COA certified, fast discreet worldwide shipping within 72h.",
+    "Premium etomidate powder, K-Pods vape cartridges & liquid solutions. Lab-tested 99.8% purity, COA certified, discreet worldwide shipping in 72h.",
   keywords: [
     "buy etomidate online",
     "etomidate for sale",
@@ -49,7 +49,7 @@ export const metadata = {
   openGraph: {
     title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. ≥99.8% purity, lab-tested with COA. Fast discreet shipping worldwide.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. 99.8% purity, lab-tested with COA. Fast discreet shipping worldwide.",
     url: "https://www.etomidatesolution.com",
     siteName: "EtomidateSolution.com",
     type: "website",
@@ -58,7 +58,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
-      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape & liquid. ≥99.8% purity, lab-tested, COA included. Ships worldwide within 72h.",
+      "EtomidateSolution.com — Premium etomidate powder, K-Pods vape & liquid. 99.8% purity, lab-tested, COA included. Ships worldwide within 72h.",
   },
   alternates: {
     canonical: "https://www.etomidatesolution.com",

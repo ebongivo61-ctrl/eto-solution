@@ -30,8 +30,8 @@ export async function generateMetadata({ params }) {
   const priceFrom = product.sizes?.[0]?.price || product.price || 0;
   const title = `${product.name} — Buy Online | EtomidateSolution.com`;
   const description = product.shortDescription
-    ? `${product.shortDescription} From €${priceFrom}. ≥99.8% purity, COA included. Discreet worldwide shipping.`
-    : `Buy ${product.name} online. Pharmaceutical-grade, lab-tested ≥99.8% purity. COA included. From €${priceFrom}. Discreet worldwide shipping.`;
+    ? `${product.shortDescription} From €${priceFrom}. 99.8% purity, COA included. Discreet worldwide shipping.`
+    : `Buy ${product.name} online. Pharmaceutical-grade, lab-tested 99.8% purity. COA included. From €${priceFrom}. Discreet worldwide shipping.`;
 
   return {
     title,

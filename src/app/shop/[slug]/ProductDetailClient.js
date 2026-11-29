@@ -9,7 +9,7 @@ import { categoryIcon, categoryLabel } from "@/lib/categories";
 
 const assurances = [
   { icon: FiFileText, title: "COA included", text: "Certificate for your batch" },
-  { icon: FiShield, title: "≥ 99.8% purity", text: "HPLC verified" },
+  { icon: FiShield, title: "99.8% purity", text: "HPLC verified" },
   { icon: FiTruck, title: "Ships in 72h", text: "Plain, tracked parcel" },
 ];
 

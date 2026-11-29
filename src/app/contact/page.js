@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import { FiUser, FiSend, FiMessageSquare, FiLoader, FiCheckCircle, FiArrowRight, FiArrowUpRight, FiClock } from "react-icons/fi";
 import { FaWhatsapp, FaTelegramPlane } from "react-icons/fa";
-import { SITE, TELEGRAM_URL, WHATSAPP_URL } from "@/lib/site";
+import { TELEGRAM_URL, WHATSAPP_URL } from "@/lib/site";
 
 const faqs = [
   { q: "How long does shipping take?", a: "Orders are processed within 72h. Standard delivery is 3–7 business days within Europe; 7–14 days elsewhere." },
@@ -46,8 +46,8 @@ export default function ContactPage() {
   };
 
   const channels = [
-    { icon: FaWhatsapp, label: "WhatsApp", value: SITE.whatsappDisplay, note: "Fastest — usually under 2h", href: WHATSAPP_URL, accent: "#1faa59" },
-    { icon: FaTelegramPlane, label: "Telegram", value: `@${SITE.telegramUsername}`, note: "Order is copied for you to paste", href: TELEGRAM_URL, accent: "#2aa3e0" },
+    { icon: FaWhatsapp, label: "WhatsApp", note: "Fastest — usually under 2h", href: WHATSAPP_URL, accent: "#1faa59" },
+    { icon: FaTelegramPlane, label: "Telegram", note: "Order is copied for you to paste", href: TELEGRAM_URL, accent: "#2aa3e0" },
   ];
 
   return (
@@ -73,7 +73,7 @@ export default function ContactPage() {
               return (
                 <motion.a
                   key={c.label}
-                  href={c.href}
+                  href={c.href || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, x: -20 }}
@@ -85,8 +85,7 @@ export default function ContactPage() {
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-xs font-semibold text-mute">{c.label}</span>
-                    <span className="block font-display font-bold text-xl text-ink truncate">{c.value}</span>
+                    <span className="block font-display font-bold text-xl text-ink truncate">{c.label}</span>
                     <span className="block text-xs text-mute">{c.note}</span>
                   </span>
                   <FiArrowUpRight className="w-5 h-5 text-flame opacity-0 group-hover:opacity-100 transition-opacity" />
