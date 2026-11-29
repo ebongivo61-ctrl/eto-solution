@@ -151,12 +151,14 @@ export const metadata = {
     title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
       "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. 99.8% purity, COA included, discreet worldwide shipping.",
+    images: [{ url: "/banner.jpg", width: 1800, height: 1202, alt: "EtomidateSolution — lab-tested etomidate products" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "EtomidateSolution — Premium K-Pods, Powder & Liquid",
     description:
       "EtomidateSolution.com — Premium etomidate powder, K-Pods vape cartridges & liquid. Lab-tested 99.8% purity. Ships worldwide within 72h.",
+    images: ["/banner.jpg"],
   },
   robots: {
     index: true,
@@ -198,6 +200,25 @@ export default function RootLayout({ children }) {
                 url: "https://www.etomidatesolution.com/contact",
               },
               sameAs: [],
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "EtomidateSolution",
+              url: "https://www.etomidatesolution.com",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: "https://www.etomidatesolution.com/shop?q={search_term_string}",
+                },
+                "query-input": "required name=search_term_string",
+              },
             }),
           }}
         />
