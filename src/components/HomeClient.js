@@ -249,17 +249,24 @@ function ProductShelf({ products }) {
         <ul className="flex justify-start sm:justify-center gap-2 overflow-x-auto scroll-hide -mx-5 px-5 sm:mx-0 sm:px-0 mb-10">
           {categories.map((c) => {
             const Icon = CATEGORIES[c].icon;
+            const img = products.find((p) => p.category === c && p.image)?.image;
             const on = active === c;
             return (
               <li key={c} className="shrink-0">
                 <button
                   onClick={() => setActive(c)}
                   aria-pressed={on}
-                  className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold border transition-all ${
+                  className={`flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-5 text-sm font-bold border transition-all ${
                     on ? "bg-ink border-ink text-white" : "bg-white border-line text-mute hover:text-ink hover:border-ink/30"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  {img ? (
+                    <span className={`w-8 h-8 rounded-full overflow-hidden shrink-0 image-container no-context-menu ${on ? "ring-2 ring-white/40" : "ring-1 ring-line"}`}>
+                      <ProtectedImage src={img} alt="" className="w-full h-full object-cover" />
+                    </span>
+                  ) : (
+                    <Icon className="w-3.5 h-3.5 ml-3" />
+                  )}
                   {CATEGORIES[c].short}
                   <span className={`text-xs font-semibold ${on ? "text-white/60" : "text-mute/70"}`}>{products.filter((p) => p.category === c).length}</span>
                 </button>
