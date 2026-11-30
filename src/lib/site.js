@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://www.etomidatesolution.com",
   whatsappNumber: "14323739073",
   whatsappDisplay: "+1 432 373 9073",
-  telegramUsername: "",
+  telegramUsername: "hwchemm",
 };
 
 export const WHATSAPP_URL = SITE.whatsappNumber ? `https://wa.me/${SITE.whatsappNumber}` : "";
