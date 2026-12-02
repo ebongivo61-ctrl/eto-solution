@@ -5,7 +5,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { FaWhatsapp, FaTelegramPlane, FaBitcoin } from "react-icons/fa";
-import { FiUser, FiMapPin, FiMessageSquare, FiAtSign, FiChevronRight, FiLoader, FiArrowLeft, FiPackage, FiShield, FiTruck } from "react-icons/fi";
+import { FiUser, FiMapPin, FiMessageSquare, FiAtSign, FiMail, FiChevronRight, FiLoader, FiArrowLeft, FiPackage, FiShield, FiTruck } from "react-icons/fi";
 import ProtectedImage from "@/components/ProtectedImage";
 import { categoryIcon, categoryLabel } from "@/lib/categories";
 import { SITE, TELEGRAM_URL, whatsappOrderUrl } from "@/lib/site";
@@ -17,7 +17,7 @@ export default function OrderPage() {
   const [loading, setLoading] = useState(true);
   const [selectedSize, setSelectedSize] = useState(0);
   const [channel, setChannel] = useState(null); // "whatsapp" | "telegram"
-  const [form, setForm] = useState({ name: "", telegramUser: "", address: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", telegramUser: "", address: "", message: "" });
 
   useEffect(() => {
     fetch("/api/products")
@@ -86,6 +86,7 @@ export default function OrderPage() {
       "",
       "My details:",
       `👤 Name: ${form.name}`,
+      `📧 Email: ${form.email}`,
       channel === "telegram" ? `📱 Telegram: @${form.telegramUser.replace(/^@/, "")}` : null,
       `📍 Shipping Address: ${form.address}`,
       `🌍 Country: ${getCountry()}`,
@@ -180,6 +181,11 @@ export default function OrderPage() {
                 <label className="block">
                   <span className="label">Full name</span>
                   <div className="relative"><FiUser className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-mute" /><input type="text" placeholder="John Doe" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="field" /></div>
+                </label>
+
+                <label className="block">
+                  <span className="label">Email address</span>
+                  <div className="relative"><FiMail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-mute" /><input type="email" placeholder="you@example.com" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="field" /></div>
                 </label>
 
                 {channel === "telegram" && (
